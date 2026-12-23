@@ -210,7 +210,7 @@ export function HomeShowcase({
               fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setBackdropFailed(true)}
-              className="h-full w-full object-cover opacity-85"
+              className="h-full w-full object-cover opacity-95"
             />
           ) : (
             <div className="ambient-gold-halo h-full w-full bg-[#0A0A0D]" />

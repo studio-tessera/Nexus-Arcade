@@ -21,7 +21,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageRoute) => voi
             alt="Obsidian architectural sanctuary"
             referrerPolicy="no-referrer"
             onError={() => setHeroImgFailed(true)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-72"
           />
         ) : null}
         <div aria-hidden="true" className="hero-backdrop-merge pointer-events-none absolute inset-0" />

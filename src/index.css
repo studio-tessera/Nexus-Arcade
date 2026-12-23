@@ -266,9 +266,9 @@
 /* Universal Seamless Image-Merge Masks & Gradients */
 .hero-backdrop-merge {
   background:
-    radial-gradient(ellipse 78% 72% at 50% 44%, rgba(10, 10, 13, 0.08) 0%, rgba(10, 10, 13, 0.54) 66%, rgba(10, 10, 13, 0.9) 98%),
-    linear-gradient(180deg, rgba(10, 10, 13, 0.62) 0%, rgba(10, 10, 13, 0.12) 28%, rgba(10, 10, 13, 0.2) 68%, rgba(10, 10, 13, 0.52) 88%, rgba(10, 10, 13, 0.84) 100%),
-    linear-gradient(90deg, #0a0a0d 0%, rgba(10, 10, 13, 0.35) 18%, transparent 45%, rgba(10, 10, 13, 0.35) 82%, #0a0a0d 100%);
+    radial-gradient(ellipse 84% 78% at 50% 42%, rgba(10, 10, 13, 0.02) 0%, rgba(10, 10, 13, 0.36) 68%, rgba(10, 10, 13, 0.82) 100%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.44) 0%, rgba(10, 10, 13, 0.04) 28%, rgba(10, 10, 13, 0.14) 68%, rgba(10, 10, 13, 0.56) 88%, rgba(10, 10, 13, 0.86) 100%),
+    linear-gradient(90deg, rgba(10, 10, 13, 0.86) 0%, rgba(10, 10, 13, 0.22) 18%, transparent 45%, rgba(10, 10, 13, 0.22) 82%, rgba(10, 10, 13, 0.86) 100%);
 }
 
 /* Smooth bottom alpha mask so transparent PNG torso fades seamlessly into #0A0A0D */
@@ -289,32 +289,32 @@
   );
 }
 
-/* Full-screen chapter edge dissolve — zero hard image cutoffs */
+/* Full-screen chapter edge dissolve — clearer imagery, darker lower-left text zone */
 .chapter-merge-overlay {
   background:
-    radial-gradient(ellipse 85% 80% at 56% 44%, rgba(10, 10, 13, 0.04) 0%, rgba(10, 10, 13, 0.42) 64%, rgba(10, 10, 13, 0.94) 100%),
-    linear-gradient(180deg, #0a0a0d 0%, rgba(10, 10, 13, 0.22) 18%, rgba(10, 10, 13, 0.14) 50%, rgba(10, 10, 13, 0.72) 78%, #0a0a0d 100%),
-    linear-gradient(90deg, rgba(10, 10, 13, 0.92) 0%, rgba(10, 10, 13, 0.56) 28%, rgba(10, 10, 13, 0.12) 56%, rgba(10, 10, 13, 0.58) 100%);
+    radial-gradient(ellipse 90% 84% at 62% 40%, rgba(10, 10, 13, 0) 0%, rgba(10, 10, 13, 0.22) 66%, rgba(10, 10, 13, 0.78) 100%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.78) 0%, rgba(10, 10, 13, 0.08) 16%, rgba(10, 10, 13, 0.04) 48%, rgba(10, 10, 13, 0.62) 78%, rgba(10, 10, 13, 0.96) 100%),
+    linear-gradient(90deg, rgba(10, 10, 13, 0.82) 0%, rgba(10, 10, 13, 0.42) 26%, rgba(10, 10, 13, 0.04) 54%, rgba(10, 10, 13, 0.28) 100%);
 }
 
-/* Card seamless dissolve into obsidian surface */
+/* Card seamless dissolve into obsidian surface — brighter artwork, dark bottom for text */
 .card-merge-overlay {
   background:
-    radial-gradient(ellipse 92% 88% at 50% 42%, transparent 32%, rgba(10, 10, 13, 0.65) 100%),
-    linear-gradient(180deg, rgba(10, 10, 13, 0.48) 0%, transparent 24%, rgba(10, 10, 13, 0.22) 58%, #0a0a0d 100%),
-    linear-gradient(90deg, rgba(10, 10, 13, 0.42) 0%, transparent 18%, transparent 82%, rgba(10, 10, 13, 0.42) 100%);
+    radial-gradient(ellipse 96% 90% at 50% 38%, transparent 42%, rgba(10, 10, 13, 0.36) 100%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.22) 0%, transparent 22%, rgba(10, 10, 13, 0.14) 58%, rgba(10, 10, 13, 0.94) 100%),
+    linear-gradient(90deg, rgba(10, 10, 13, 0.18) 0%, transparent 16%, transparent 84%, rgba(10, 10, 13, 0.18) 100%);
 }
 
-/* Banner seamless dissolve inside Game Detail modal */
+/* Banner seamless dissolve inside Game Detail modal — clearer preview, dark lower text edge */
 .banner-merge-overlay {
   background:
-    radial-gradient(ellipse 90% 85% at 50% 40%, transparent 25%, rgba(10, 10, 13, 0.75) 100%),
-    linear-gradient(180deg, rgba(10, 10, 13, 0.42) 0%, transparent 28%, rgba(10, 10, 13, 0.55) 70%, #0a0a0d 100%);
+    radial-gradient(ellipse 94% 88% at 50% 38%, transparent 38%, rgba(10, 10, 13, 0.42) 100%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.22) 0%, transparent 26%, rgba(10, 10, 13, 0.46) 74%, #0a0a0d 100%);
 }
 
 /* Warm antique-gold tone harmonization for legacy imagery */
 .warm-gold-grade {
-  filter: sepia(0.76) hue-rotate(-10deg) saturate(0.58) brightness(0.84) contrast(1.06);
+  filter: sepia(0.68) hue-rotate(-10deg) saturate(0.64) brightness(0.94) contrast(1.06);
 }
 
 /* Gentle atmospheric ambient glow (warm champagne gold only — no teal behind hero character) */
