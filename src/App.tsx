@@ -74,8 +74,8 @@ export default function App() {
     nexusAudio.setMuted(initial);
     return initial;
   });
-  // Auto-scroll is always active unless the player manually toggles it off
-  const [autoScroll, setAutoScroll] = useState<boolean>(true);
+  // Wait on Hero until the player clicks somewhere or tries to scroll themselves
+  const [autoScroll, setAutoScroll] = useState<boolean>(false);
   const [homeChapter, setHomeChapter] = useState<number>(0);
 
   const [games, setGames] = useState<GameEntry[]>(() => hydrateGames(loadGamesOverride() ?? gamesData));
@@ -101,6 +101,7 @@ export default function App() {
   const [commandOpen, setCommandOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const hasAutoStartedRef = useRef<boolean>(false);
 
   const pushToast = useCallback((message: string, tone: ToastTone = 'gold') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -170,6 +171,7 @@ export default function App() {
   }, [pushToast]);
 
   const handleToggleAutoScroll = useCallback(() => {
+    hasAutoStartedRef.current = true;
     setAutoScroll((prev) => {
       const next = !prev;
       nexusAudio.playClick();
@@ -179,9 +181,66 @@ export default function App() {
   }, [pushToast]);
 
   const handleStartShowcase = useCallback(() => {
+    hasAutoStartedRef.current = true;
     setHomeChapter(1);
     setAutoScroll(true);
   }, []);
+
+  // Trigger auto-scroll on the player's first click/tap or scroll attempt on the homepage
+  useEffect(() => {
+    if (
+      currentPage !== 'home' ||
+      hasAutoStartedRef.current ||
+      showIntro ||
+      playingGame ||
+      adminOpen ||
+      detailGame ||
+      commandOpen
+    ) {
+      return;
+    }
+
+    const triggerOnce = () => {
+      if (hasAutoStartedRef.current) return;
+      hasAutoStartedRef.current = true;
+      setAutoScroll(true);
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.closest('[data-autoscroll-toggle]') ||
+        target?.closest('[data-mute-toggle]') ||
+        target?.closest('header')
+      ) {
+        return;
+      }
+      triggerOnce();
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === 'ArrowDown' ||
+        e.key === 'ArrowUp' ||
+        e.key === 'PageDown' ||
+        e.key === 'PageUp' ||
+        e.key === ' '
+      ) {
+        triggerOnce();
+      }
+    };
+
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('wheel', triggerOnce, { passive: true });
+    window.addEventListener('touchmove', triggerOnce, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('wheel', triggerOnce);
+      window.removeEventListener('touchmove', triggerOnce);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [currentPage, showIntro, playingGame, adminOpen, detailGame, commandOpen]);
 
   const handleHomeChapterChange = useCallback((chapter: number) => {
     setHomeChapter(chapter);
@@ -382,6 +441,7 @@ export default function App() {
         {currentPage === 'home' && (
           <button
             type="button"
+            data-autoscroll-toggle="true"
             onClick={handleToggleAutoScroll}
             aria-label={autoScroll ? 'Pause auto-scroll showcase' : 'Play auto-scroll showcase'}
             title={autoScroll ? 'Auto-scroll on' : 'Auto-scroll off'}
@@ -398,6 +458,7 @@ export default function App() {
 
         <button
           type="button"
+          data-mute-toggle="true"
           onClick={handleToggleMute}
           aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
           title={muted ? 'Sound off' : 'Sound on'}

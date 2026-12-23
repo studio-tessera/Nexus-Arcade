@@ -354,10 +354,10 @@ export function HomeShowcase({
           className="ambient-gold-halo pointer-events-none absolute inset-0 z-[1]"
         />
 
-        {/* LAYER 2 (z-index: 2): Monumental tall edge-to-edge distressed NEXUS ARCADE from top bar to character neck */}
+        {/* LAYER 2 (z-index: 2): Monumental tall edge-to-edge distressed NEXUS ARCADE down to character shoulders */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[70px] left-1/2 z-[2] w-[98%] -translate-x-1/2 text-center md:top-[74px]"
+          className="pointer-events-none absolute top-[88px] left-1/2 z-[2] w-[98%] -translate-x-1/2 text-center md:top-[116px] lg:top-[128px]"
         >
           <div
             style={
