@@ -246,11 +246,11 @@
   );
 }
 
-/* Full-screen chapter edge dissolve — crystal-clear artwork, subtle scrim ONLY behind lower-left text */
+/* Full-screen chapter edge dissolve — keep right side clear, darken lower-left text portion slightly */
 .chapter-merge-overlay {
   background:
-    linear-gradient(180deg, rgba(10, 10, 13, 0.28) 0%, transparent 10%, transparent 66%, rgba(10, 10, 13, 0.62) 86%, rgba(10, 10, 13, 0.88) 100%),
-    linear-gradient(90deg, rgba(10, 10, 13, 0.56) 0%, rgba(10, 10, 13, 0.22) 24%, transparent 46%);
+    linear-gradient(180deg, rgba(10, 10, 13, 0.24) 0%, transparent 10%, transparent 56%, rgba(10, 10, 13, 0.68) 82%, rgba(10, 10, 13, 0.94) 100%),
+    linear-gradient(90deg, rgba(10, 10, 13, 0.84) 0%, rgba(10, 10, 13, 0.56) 28%, rgba(10, 10, 13, 0.16) 48%, transparent 64%);
 }
 
 /* Card artwork — crystal clear with only a razor-thin bottom edge blend */
