@@ -103,15 +103,15 @@ export const gamesData: GameEntry[] = [
       'Carve elevated nocturnal expressways and chain overdrive boost gates.',
     longDescription:
       'Pilot an obsidian hover-bike across gilded skyline highways stretching toward a warm twilight horizon. Thread shifting barriers, trigger velocity boosts, and push personal distance records with instant restarts.',
-    coverImage: './src/assets/images/cover_highway_gold_1798001040215.jpg',
+    coverImage: './src/assets/images/highway_runner_preview_1.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      './src/assets/images/cover_highway_gold_1798001040215.jpg',
-      '',
+      './src/assets/images/highway_runner_preview_1.jpg',
+      './src/assets/images/highway_runner_preview_2.jpg',
     ],
     previewVideo: '',
-    gameUrl: '', // Paste Netlify / GitHub Pages URL here
-    status: 'coming-soon',
+    gameUrl: 'https://top-players.github.io/Highway-Runner/',
+    status: 'live',
     controls: 'Left / Right or Swipe Steer · Up Boost · Down Slide',
     featured: true,
     accent: 'bronze',

@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ExternalLink,
   Flag,
   Maximize2,
-  Minimize2,
   RectangleHorizontal,
   RotateCw,
 } from 'lucide-react';
@@ -31,24 +30,49 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
     return () => window.clearTimeout(timeout);
   }, [game.id, reloadNonce]);
 
+  const exitFullscreen = useCallback(async () => {
+    nexusAudio.playClick();
+    setIsFullscreen(false);
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore if native fullscreen API is unavailable (e.g. iPad Safari)
+    }
+  }, []);
+
   useEffect(() => {
-    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    const onFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
     document.addEventListener('fullscreenchange', onFsChange);
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  const handleToggleFullscreen = async () => {
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        void exitFullscreen();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [exitFullscreen, isFullscreen]);
+
+  const handleEnterFullscreen = async () => {
     nexusAudio.playClick();
+    setIsFullscreen(true);
     try {
-      if (!document.fullscreenElement && containerRef.current) {
+      if (!document.fullscreenElement && containerRef.current?.requestFullscreen) {
         await containerRef.current.requestFullscreen();
-        setIsFullscreen(true);
-      } else if (document.fullscreenElement) {
-        await document.exitFullscreen();
-        setIsFullscreen(false);
       }
     } catch {
-      // Ignore if fullscreen blocked
+      // Keep edge-to-edge CSS fullscreen active even when native API is blocked/unsupported
     }
   };
 
@@ -58,90 +82,114 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
       role="dialog"
       aria-modal="true"
       aria-label={`Playing ${game.title}`}
-      className={`fixed inset-0 z-[70] flex h-[100dvh] w-screen flex-col overflow-hidden bg-[#0A0A0D] ${
-        theaterMode ? 'p-0' : 'sm:p-3 lg:p-5'
+      className={`fixed inset-0 flex h-[100dvh] w-screen flex-col overflow-hidden ${
+        isFullscreen
+          ? 'z-[90] bg-black p-0'
+          : `z-[70] bg-[#0A0A0D] ${theaterMode ? 'p-0' : 'sm:p-3 lg:p-5'}`
       }`}
     >
       <div
-        className={`flex h-full w-full flex-col overflow-hidden bg-[#0A0A0D] ${
-          theaterMode ? 'border-0' : 'sm:border sm:border-[#26A69A]/35 sm:shadow-[0_0_28px_rgba(38,166,154,0.14)]'
+        className={`relative flex h-full w-full flex-col overflow-hidden ${
+          isFullscreen
+            ? 'border-0 bg-black shadow-none'
+            : `bg-[#0A0A0D] ${
+                theaterMode
+                  ? 'border-0'
+                  : 'sm:border sm:border-[#26A69A]/35 sm:shadow-[0_0_28px_rgba(38,166,154,0.14)]'
+              }`
         }`}
       >
-        <div
-          className={`flex shrink-0 items-center justify-between gap-2 border-b border-[#26A69A]/22 bg-[#121216] px-3 sm:px-5 ${
-            theaterMode ? 'h-11' : 'h-14'
-          }`}
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                nexusAudio.playClick();
-                onClose();
-              }}
-              className="font-mono flex min-h-[36px] shrink-0 cursor-pointer items-center gap-1.5 border border-[#C9B38C]/28 px-3 text-[10px] tracking-[0.18em] whitespace-nowrap text-[#F5F2EB] uppercase transition-colors hover:border-[#26A69A] hover:text-[#4DB6AC]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#4DB6AC]" />
-              <span className="hidden sm:inline">Back</span>
-            </button>
-            <h2 className="font-display truncate text-xs font-semibold tracking-[0.1em] text-[#F5F2EB] uppercase sm:text-sm">
-              {game.title}
-            </h2>
+        {/* In true fullscreen, show ONLY a minimal floating Back button to exit */}
+        {isFullscreen && (
+          <button
+            type="button"
+            onClick={() => void exitFullscreen()}
+            aria-label="Exit full screen"
+            className="font-mono fixed top-[max(12px,env(safe-area-inset-top))] left-[max(12px,env(safe-area-inset-left))] z-30 flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#C9B38C]/45 bg-[#0A0A0D]/72 px-4 text-[10px] font-medium tracking-[0.18em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md transition-all hover:border-[#26A69A] hover:bg-[#0A0A0D]/90 hover:text-[#4DB6AC]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-[#4DB6AC]" />
+            Back
+          </button>
+        )}
+
+        {!isFullscreen && (
+          <div
+            className={`flex shrink-0 items-center justify-between gap-2 border-b border-[#26A69A]/22 bg-[#121216] px-3 sm:px-5 ${
+              theaterMode ? 'h-11' : 'h-14'
+            }`}
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  nexusAudio.playClick();
+                  onClose();
+                }}
+                className="font-mono flex min-h-[36px] shrink-0 cursor-pointer items-center gap-1.5 border border-[#C9B38C]/28 px-3 text-[10px] tracking-[0.18em] whitespace-nowrap text-[#F5F2EB] uppercase transition-colors hover:border-[#26A69A] hover:text-[#4DB6AC]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 text-[#4DB6AC]" />
+                <span className="hidden sm:inline">Back</span>
+              </button>
+              <h2 className="font-display truncate text-xs font-semibold tracking-[0.1em] text-[#F5F2EB] uppercase sm:text-sm">
+                {game.title}
+              </h2>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <a
+                href={game.gameUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono flex min-h-[36px] items-center gap-1.5 border border-[#C9B38C]/22 px-3 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase transition-colors hover:border-[#26A69A]/70 hover:text-[#4DB6AC]"
+                title="Open in new tab"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span className="hidden md:inline">New Tab</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => {
+                  nexusAudio.playClick();
+                  setTheaterMode((p) => !p);
+                }}
+                className={`font-mono hidden min-h-[36px] cursor-pointer items-center gap-1.5 border px-3 text-[10px] tracking-[0.16em] uppercase transition-colors sm:flex ${
+                  theaterMode
+                    ? 'border-[#26A69A]/75 bg-[#145E56]/30 text-[#4DB6AC]'
+                    : 'border-[#C9B38C]/22 text-[#9C978E] hover:border-[#26A69A]/70 hover:text-[#F5F2EB]'
+                }`}
+                title="Theater Mode"
+              >
+                <RectangleHorizontal className="h-3.5 w-3.5" />
+                <span className="hidden lg:inline">{theaterMode ? 'Standard' : 'Theater'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  nexusAudio.playClick();
+                  setIframeLoading(true);
+                  setReloadNonce((n) => n + 1);
+                }}
+                aria-label="Reload game"
+                className="font-mono flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-[#C9B38C]/22 px-3 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase transition-colors hover:border-[#26A69A]/70 hover:text-[#4DB6AC]"
+              >
+                <RotateCw className="h-3.5 w-3.5" />
+                <span className="hidden lg:inline">Reload</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleEnterFullscreen()}
+                aria-label="Enter full screen"
+                className="font-mono flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-[#C9B38C] bg-[#C9B38C] px-3.5 text-[10px] font-medium tracking-[0.18em] text-[#0A0A0D] uppercase transition-all hover:border-[#26A69A] hover:bg-[#E6D5B8] hover:shadow-[0_0_16px_rgba(38,166,154,0.32)]"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+                <span className="hidden md:inline">Fullscreen</span>
+              </button>
+            </div>
           </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <a
-              href={game.gameUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono flex min-h-[36px] items-center gap-1.5 border border-[#C9B38C]/22 px-3 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase transition-colors hover:border-[#26A69A]/70 hover:text-[#4DB6AC]"
-              title="Open in new tab"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">New Tab</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => {
-                nexusAudio.playClick();
-                setTheaterMode((p) => !p);
-              }}
-              className={`font-mono hidden min-h-[36px] cursor-pointer items-center gap-1.5 border px-3 text-[10px] tracking-[0.16em] uppercase transition-colors sm:flex ${
-                theaterMode
-                  ? 'border-[#26A69A]/75 bg-[#145E56]/30 text-[#4DB6AC]'
-                  : 'border-[#C9B38C]/22 text-[#9C978E] hover:border-[#26A69A]/70 hover:text-[#F5F2EB]'
-              }`}
-              title="Theater Mode"
-            >
-              <RectangleHorizontal className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">{theaterMode ? 'Standard' : 'Theater'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                nexusAudio.playClick();
-                setIframeLoading(true);
-                setReloadNonce((n) => n + 1);
-              }}
-              aria-label="Reload game"
-              className="font-mono flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-[#C9B38C]/22 px-3 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase transition-colors hover:border-[#26A69A]/70 hover:text-[#4DB6AC]"
-            >
-              <RotateCw className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">Reload</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleToggleFullscreen}
-              className="font-mono flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-[#C9B38C] bg-[#C9B38C] px-3.5 text-[10px] font-medium tracking-[0.18em] text-[#0A0A0D] uppercase transition-all hover:border-[#26A69A] hover:bg-[#E6D5B8] hover:shadow-[0_0_16px_rgba(38,166,154,0.32)]"
-            >
-              {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-              <span className="hidden md:inline">{isFullscreen ? 'Exit' : 'Fullscreen'}</span>
-            </button>
-          </div>
-        </div>
+        )}
 
         <div className="relative flex-1 overflow-hidden bg-black">
           {iframeLoading && (
@@ -169,7 +217,7 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
           />
         </div>
 
-        {!theaterMode && (
+        {!isFullscreen && !theaterMode && (
           <div className="font-mono flex shrink-0 items-center justify-between gap-3 border-t border-[#C9B38C]/15 bg-[#121216] px-4 py-2.5 text-[10px] tracking-[0.14em] text-[#9C978E] uppercase">
             <span className="truncate">{game.controls}</span>
             <button
