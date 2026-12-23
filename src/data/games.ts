@@ -50,8 +50,8 @@ export interface GameEntry {
  * Replace `heroCharacterImage` with your own transparent black-and-gold PNG anytime.
  */
 export const HERO_CONFIG = {
-  heroBackdropImage: '/src/assets/images/hero_obsidian_backdrop_1798001036539.jpg',
-  heroCharacterImage: '/assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png',
+  heroBackdropImage: './src/assets/images/hero_obsidian_backdrop_1798001036539.jpg',
+  heroCharacterImage: './assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png',
 };
 
 /**
@@ -80,10 +80,10 @@ export const gamesData: GameEntry[] = [
       'Elevated stone sky-islands with tuned jump arcs and responsive touch controls.',
     longDescription:
       'Sprint, chain double-jumps, and traverse suspended skyward ruins engineered for instant browser play. Tuned with crisp frame timing, full desktop keyboard bindings, and an adaptive touch layout for phones and iPads.',
-    coverImage: '/src/assets/images/cover_platformer_gold_1798001041116.jpg',
+    coverImage: './src/assets/images/cover_platformer_gold_1798001041116.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      '/src/assets/images/cover_platformer_gold_1798001041116.jpg',
+      './src/assets/images/cover_platformer_gold_1798001041116.jpg',
       '',
     ],
     previewVideo: '',
@@ -103,10 +103,10 @@ export const gamesData: GameEntry[] = [
       'Carve elevated nocturnal expressways and chain overdrive boost gates.',
     longDescription:
       'Pilot an obsidian hover-bike across gilded skyline highways stretching toward a warm twilight horizon. Thread shifting barriers, trigger velocity boosts, and push personal distance records with instant restarts.',
-    coverImage: '/src/assets/images/cover_highway_gold_1798001040215.jpg',
+    coverImage: './src/assets/images/cover_highway_gold_1798001040215.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      '/src/assets/images/cover_highway_gold_1798001040215.jpg',
+      './src/assets/images/cover_highway_gold_1798001040215.jpg',
       '',
     ],
     previewVideo: '',
@@ -126,10 +126,10 @@ export const gamesData: GameEntry[] = [
       'Wield celestial astras and timed mandala parries against mythic guardians.',
     longDescription:
       'Command radiant geometric bows, protective mandala rings, and precision parry counters across shattered obsidian arenas. Built around measured hitstop impact, clear attack telegraphs, and escalating boss phases.',
-    coverImage: '/src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
+    coverImage: './src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      '/src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
+      './src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
       '',
     ],
     previewVideo: '',
@@ -150,10 +150,10 @@ export const gamesData: GameEntry[] = [
       'Tune modular flight armor in the hangar, then patrol an open skyline.',
     longDescription:
       'Configure thruster balance, shielding, and chassis output inside an interactive 3D suit bay before ascending into a nocturnal city sandbox. Built for fluid WebGL flight directly in desktop and iPad browsers.',
-    coverImage: '/src/assets/images/cover_exosuit_gold_1798001037462.jpg',
+    coverImage: './src/assets/images/cover_exosuit_gold_1798001037462.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      '/src/assets/images/cover_exosuit_gold_1798001037462.jpg',
+      './src/assets/images/cover_exosuit_gold_1798001037462.jpg',
       '',
     ],
     previewVideo: '',
@@ -173,10 +173,10 @@ export const gamesData: GameEntry[] = [
       'Late-night journal choices that reshape friendships and unlock endings.',
     longDescription:
       'An atmospheric interactive fiction anthology covering one unforgettable semester. Every margin note and hallway decision branches the narrative, uncovers hidden diary entries, and unlocks multiple endings.',
-    coverImage: '/src/assets/images/cover_diary_story_1797996617017.jpg',
+    coverImage: './src/assets/images/cover_diary_story_1797996617017.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      '/src/assets/images/cover_diary_story_1797996617017.jpg',
+      './src/assets/images/cover_diary_story_1797996617017.jpg',
       '',
     ],
     previewVideo: '',
@@ -197,10 +197,10 @@ export const gamesData: GameEntry[] = [
       'Precision table duels with local PvP, 3 AI tiers, practice mode, and handcam tracking.',
     longDescription:
       'Compete in local 2-player PvP matches, sharpen bank shots in Practice Mode, climb three calibrated AI difficulty tiers (Rookie, Pro, Apex), or activate real-time MediaPipe webcam hand tracking to play with natural hand motion.',
-    coverImage: '/src/assets/images/cover_hockey_gold_1798001040272.jpg',
+    coverImage: './src/assets/images/cover_hockey_gold_1798001040272.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      '/src/assets/images/cover_hockey_gold_1798001040272.jpg',
+      './src/assets/images/cover_hockey_gold_1798001040272.jpg',
       '',
     ],
     previewVideo: '',

@@ -129,9 +129,15 @@ export function GameDetailModal({
       onClick={onClose}
     >
       <div
-        className="glass-obsidian animate-modal-enter relative my-auto w-full max-w-3xl overflow-hidden rounded-sm bg-[#0A0A0D]"
+        className="glass-obsidian animate-modal-enter relative my-auto w-full max-w-3xl overflow-hidden rounded-sm border-[#26A69A]/40 bg-[#0A0A0D] shadow-[0_24px_80px_rgba(0,0,0,0.75),0_0_32px_rgba(38,166,154,0.16)]"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Subtle gold-to-emerald top edge sheen */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[1.5px] bg-gradient-to-r from-[#26A69A]/30 via-[#E6D5B8]/65 to-[#26A69A]/85"
+        />
+
         <button
           type="button"
           onClick={() => {
@@ -139,7 +145,7 @@ export function GameDetailModal({
             onClose();
           }}
           aria-label="Close game details"
-          className="absolute top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/75 text-[#F5F2EB] backdrop-blur-md transition-colors hover:border-[#E6D5B8]"
+          className="absolute top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/75 text-[#F5F2EB] backdrop-blur-md transition-colors hover:border-[#26A69A] hover:text-[#4DB6AC]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -168,7 +174,7 @@ export function GameDetailModal({
                 type="button"
                 onClick={() => stepSlide(-1)}
                 aria-label="Previous preview"
-                className="absolute top-1/2 left-4 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/65 text-[#E6D5B8] backdrop-blur-md hover:border-[#E6D5B8]"
+                className="absolute top-1/2 left-4 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/65 text-[#E6D5B8] backdrop-blur-md transition-all hover:border-[#26A69A] hover:text-[#4DB6AC] hover:shadow-[0_0_12px_rgba(38,166,154,0.38)]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -176,7 +182,7 @@ export function GameDetailModal({
                 type="button"
                 onClick={() => stepSlide(1)}
                 aria-label="Next preview"
-                className="absolute top-1/2 right-4 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/65 text-[#E6D5B8] backdrop-blur-md hover:border-[#E6D5B8]"
+                className="absolute top-1/2 right-4 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/65 text-[#E6D5B8] backdrop-blur-md transition-all hover:border-[#26A69A] hover:text-[#4DB6AC] hover:shadow-[0_0_12px_rgba(38,166,154,0.38)]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -187,13 +193,13 @@ export function GameDetailModal({
           <div className="pointer-events-none absolute right-6 bottom-4 left-6 flex flex-wrap items-end justify-between gap-4 sm:right-8 sm:left-8">
             <div>
               <div className="font-mono flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase">
-                <span className="text-[#C9B38C]">{game.genre}</span>
-                <span aria-hidden="true" className="text-[#8C7248]">
+                <span className="badge-emerald-tag rounded-full px-2.5 py-0.5 text-[9.5px]">{game.genre}</span>
+                <span aria-hidden="true" className="text-[#26A69A]/70">
                   ·
                 </span>
                 {isPlayable ? (
                   <span className="badge-emerald-live inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[9.5px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#136A5F]" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#26A69A] shadow-[0_0_8px_rgba(38,166,154,0.9)]" aria-hidden="true" />
                     Live
                   </span>
                 ) : (
@@ -213,10 +219,10 @@ export function GameDetailModal({
                     type="button"
                     onClick={() => setSlideIdx(i)}
                     aria-label={`View slide ${i + 1}`}
-                    className={`h-[2px] cursor-pointer transition-all ${
+                    className={`h-[2.5px] cursor-pointer rounded-full transition-all ${
                       slideIdx === i
-                        ? 'w-7 bg-gradient-to-r from-[#136A5F] to-[#E6D5B8]'
-                        : 'w-3 bg-[#C9B38C]/35'
+                        ? 'w-7 bg-gradient-to-r from-[#26A69A] to-[#4DB6AC] shadow-[0_0_8px_rgba(38,166,154,0.65)]'
+                        : 'w-3 bg-[#C9B38C]/35 hover:bg-[#26A69A]/60'
                     }`}
                   />
                 ))}
@@ -235,7 +241,7 @@ export function GameDetailModal({
           </p>
 
           {/* Compatibility & Controls */}
-          <div className="space-y-4 border-y border-[#C9B38C]/15 py-5">
+          <div className="space-y-4 border-y border-[#26A69A]/22 py-5">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="font-mono text-[10px] tracking-[0.2em] text-[#9C978E] uppercase">
                 Compatibility
@@ -245,7 +251,7 @@ export function GameDetailModal({
                   key={label}
                   className="font-mono inline-flex items-center gap-1.5 text-[10px] tracking-[0.14em] text-[#E6D5B8] uppercase"
                 >
-                  <Icon className="h-3.5 w-3.5 text-[#C9B38C]" />
+                  <Icon className="h-3.5 w-3.5 text-[#4DB6AC]" />
                   {label}
                 </span>
               ))}
@@ -264,7 +270,7 @@ export function GameDetailModal({
                 <div className="font-mono text-[10px] tracking-[0.2em] text-[#9C978E] uppercase">
                   Features
                 </div>
-                <p className="font-mono mt-1.5 text-[11px] leading-relaxed text-[#C9B38C]">
+                <p className="font-mono mt-1.5 text-[11px] leading-relaxed text-[#4DB6AC]">
                   {game.tags.join(' · ')}
                 </p>
               </div>
@@ -272,10 +278,10 @@ export function GameDetailModal({
           </div>
 
           {!isPlayable && (
-            <div className="border border-[#C9B38C]/20 bg-[#121216]/70 p-4">
+            <div className="border border-[#26A69A]/28 bg-[#121216]/70 p-4">
               {notifiedEmail ? (
                 <div className="font-mono flex items-center gap-2.5 text-[11px] text-[#E6D5B8]">
-                  <Check className="h-4 w-4 shrink-0 text-[#C9B38C]" />
+                  <Check className="h-4 w-4 shrink-0 text-[#4DB6AC]" />
                   <span>
                     Saved locally: launch alert active for <strong>{notifiedEmail}</strong>.
                   </span>
@@ -322,20 +328,20 @@ export function GameDetailModal({
                 }}
                 className={`font-mono flex min-h-[42px] cursor-pointer items-center gap-2 border px-4 text-[10px] tracking-[0.18em] whitespace-nowrap uppercase transition-colors ${
                   isFavorite
-                    ? 'border-[#E6D5B8]/65 bg-[#C9B38C]/15 text-[#E6D5B8]'
-                    : 'border-[#C9B38C]/25 text-[#9C978E] hover:border-[#C9B38C] hover:text-[#F5F2EB]'
+                    ? 'border-[#26A69A]/75 bg-[#145E56]/30 text-[#4DB6AC]'
+                    : 'border-[#C9B38C]/25 text-[#9C978E] hover:border-[#26A69A]/70 hover:text-[#F5F2EB]'
                 }`}
               >
-                <Heart className={`h-3.5 w-3.5 ${isFavorite ? 'fill-[#E6D5B8]' : ''}`} />
+                <Heart className={`h-3.5 w-3.5 ${isFavorite ? 'fill-[#4DB6AC] text-[#4DB6AC]' : ''}`} />
                 {isFavorite ? 'Saved' : 'Save'}
               </button>
 
               <button
                 type="button"
                 onClick={handleCopyShare}
-                className="font-mono flex min-h-[42px] cursor-pointer items-center gap-2 border border-[#C9B38C]/25 px-4 text-[10px] tracking-[0.18em] whitespace-nowrap text-[#9C978E] uppercase transition-colors hover:border-[#C9B38C] hover:text-[#F5F2EB]"
+                className="font-mono flex min-h-[42px] cursor-pointer items-center gap-2 border border-[#C9B38C]/25 px-4 text-[10px] tracking-[0.18em] whitespace-nowrap text-[#9C978E] uppercase transition-colors hover:border-[#26A69A]/70 hover:text-[#F5F2EB]"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#E6D5B8]" /> : <Share2 className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-[#4DB6AC]" /> : <Share2 className="h-3.5 w-3.5 text-[#4DB6AC]/80" />}
                 {copied ? 'Copied' : 'Share'}
               </button>
             </div>
@@ -358,7 +364,7 @@ export function GameDetailModal({
                     nexusAudio.playLaunch();
                     onPlay(game);
                   }}
-                  className="font-mono flex min-h-[42px] cursor-pointer items-center gap-2 bg-[#C9B38C] px-6 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-[#0A0A0D] uppercase transition-colors hover:bg-[#E6D5B8]"
+                  className="font-mono flex min-h-[42px] cursor-pointer items-center gap-2 border border-[#C9B38C] bg-[#C9B38C] px-6 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-[#0A0A0D] uppercase transition-all hover:border-[#26A69A] hover:bg-[#E6D5B8] hover:shadow-[0_0_18px_rgba(38,166,154,0.34)]"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
                   Launch
@@ -372,7 +378,7 @@ export function GameDetailModal({
           </div>
 
           {relatedGames.length > 0 && (
-            <div className="border-t border-[#C9B38C]/15 pt-5">
+            <div className="border-t border-[#26A69A]/22 pt-5">
               <h3 className="font-mono mb-3 text-[10px] tracking-[0.22em] text-[#9C978E] uppercase">
                 More from the Collection
               </h3>
@@ -386,7 +392,7 @@ export function GameDetailModal({
                       setSlideIdx(0);
                       onSelectRelated(rel);
                     }}
-                    className="group flex cursor-pointer items-center gap-3 border border-[#C9B38C]/15 bg-[#121216]/60 p-2 text-left transition-colors hover:border-[#C9B38C]/45"
+                    className="group flex cursor-pointer items-center gap-3 border border-[#C9B38C]/15 bg-[#121216]/60 p-2 text-left transition-colors hover:border-[#26A69A]/70 hover:shadow-[0_0_16px_rgba(38,166,154,0.16)]"
                   >
                     <div className="h-12 w-16 shrink-0 overflow-hidden">
                       <GameArtwork game={rel} slideIndex={0} mergeMode="card" className="h-full w-full" />

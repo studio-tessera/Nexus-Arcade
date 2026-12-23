@@ -41,12 +41,12 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageRoute) => voi
       </div>
 
       <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
-        <div className="gold-rule mb-12 h-[1px] opacity-60" />
+        <div className="gold-emerald-rule mb-12 h-[1px] opacity-75" />
 
         {/* Editorial Biography */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <div className="font-mono text-[10px] tracking-[0.24em] text-[#C9B38C] uppercase">
+            <div className="font-mono text-[10px] tracking-[0.24em] text-[#4DB6AC] uppercase">
               Independent Studio
             </div>
             <p className="font-display mt-2 text-xl font-semibold tracking-[0.08em] text-[#F5F2EB]">
@@ -76,13 +76,13 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageRoute) => voi
           <h2 className="font-display mb-6 text-xl font-semibold tracking-[0.12em] text-[#F5F2EB] uppercase">
             Technical Stack
           </h2>
-          <div className="grid grid-cols-2 gap-px bg-[#C9B38C]/15 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px bg-[#26A69A]/20 sm:grid-cols-4">
             {CREATOR_STACK.map((item) => (
               <div key={item.name} className="bg-[#0A0A0D] px-5 py-6 transition-colors hover:bg-[#121216]">
                 <div className="font-display text-sm font-semibold tracking-[0.08em] text-[#E6D5B8]">
                   {item.name}
                 </div>
-                <div className="font-mono mt-1.5 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase">
+                <div className="font-mono mt-1.5 text-[10px] tracking-[0.16em] text-[#4DB6AC]/85 uppercase">
                   {item.role}
                 </div>
               </div>
@@ -97,10 +97,10 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageRoute) => voi
               nexusAudio.playClick();
               onNavigate('games');
             }}
-            className="font-mono inline-flex min-h-[46px] cursor-pointer items-center gap-3 border border-[#C9B38C]/60 bg-[#0A0A0D] px-7 text-[11px] font-medium tracking-[0.2em] text-[#E6D5B8] uppercase transition-all hover:border-[#E6D5B8] hover:bg-[#C9B38C] hover:text-[#0A0A0D]"
+            className="font-mono group inline-flex min-h-[46px] cursor-pointer items-center gap-3 border border-[#C9B38C]/60 bg-[#0A0A0D] px-7 text-[11px] font-medium tracking-[0.2em] text-[#E6D5B8] uppercase transition-all hover:border-[#26A69A] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_20px_rgba(38,166,154,0.34)]"
           >
             Explore Games Library
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#4DB6AC] transition-colors group-hover:text-[#0A0A0D]" />
           </button>
         </div>
       </div>
@@ -124,16 +124,16 @@ export function UpdatesPage() {
         </h1>
       </div>
 
-      <div className="divide-y divide-[#C9B38C]/14">
+      <div className="divide-y divide-[#26A69A]/18">
         {NEWS_UPDATES.map((item) => (
           <article key={item.id} className="py-9">
             <div className="font-mono flex flex-wrap items-center gap-2.5 text-[10px] tracking-[0.2em] uppercase">
               <span className="text-[#E6D5B8]">{item.release}</span>
-              <span aria-hidden="true" className="text-[#8C7248]">
+              <span aria-hidden="true" className="text-[#26A69A]/70">
                 ·
               </span>
-              <span className="text-[#C9B38C]">{item.category}</span>
-              <span aria-hidden="true" className="text-[#8C7248]">
+              <span className="badge-emerald-tag rounded-full px-2.5 py-0.5 text-[9.5px]">{item.category}</span>
+              <span aria-hidden="true" className="text-[#26A69A]/70">
                 ·
               </span>
               <span className="text-[#9C978E]">{item.date}</span>
@@ -160,8 +160,8 @@ export function FaqPage() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-5 pt-28 pb-20 sm:px-8">
-      <div className="border-b border-[#C9B38C]/18 pb-8">
-        <p className="font-mono text-[10px] font-medium tracking-[0.28em] text-[#C9B38C] uppercase">
+      <div className="border-b border-[#26A69A]/25 pb-8">
+        <p className="font-mono text-[10px] font-medium tracking-[0.28em] text-[#4DB6AC] uppercase">
           Guidance
         </p>
         <h1 className="font-display mt-2.5 text-3xl font-semibold tracking-[0.1em] text-[#F5F2EB] uppercase sm:text-5xl">
@@ -169,7 +169,7 @@ export function FaqPage() {
         </h1>
       </div>
 
-      <div className="divide-y divide-[#C9B38C]/15 border-b border-[#C9B38C]/15">
+      <div className="divide-y divide-[#26A69A]/18 border-b border-[#26A69A]/18">
         {FAQ_ITEMS.map((item) => {
           const isOpen = openId === item.id;
           return (
@@ -187,8 +187,8 @@ export function FaqPage() {
                   {item.question}
                 </span>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[#C9B38C] transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-[#E6D5B8]' : ''
+                  className={`h-4 w-4 shrink-0 text-[#4DB6AC] transition-transform duration-200 ${
+                    isOpen ? 'rotate-180 text-[#26A69A]' : ''
                   }`}
                 />
               </button>
@@ -225,7 +225,7 @@ export function SiteFooter({ onNavigate }: { onNavigate: (page: PageRoute) => vo
   ];
 
   return (
-    <footer className="relative z-10 border-t border-[#C9B38C]/14 bg-[#0A0A0D] px-5 py-10 sm:px-8">
+    <footer className="relative z-10 border-t border-[#26A69A]/22 bg-[#0A0A0D] px-5 py-10 sm:px-8">
       <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-6 md:flex-row">
         <div className="text-center md:text-left">
           <button
@@ -252,7 +252,7 @@ export function SiteFooter({ onNavigate }: { onNavigate: (page: PageRoute) => vo
                 nexusAudio.playClick();
                 onNavigate(item.id);
               }}
-              className="font-mono cursor-pointer text-[10px] tracking-[0.2em] text-[#9C978E] uppercase transition-colors hover:text-[#E6D5B8]"
+              className="font-mono cursor-pointer text-[10px] tracking-[0.2em] text-[#9C978E] uppercase transition-colors hover:text-[#4DB6AC]"
             >
               {item.label}
             </button>

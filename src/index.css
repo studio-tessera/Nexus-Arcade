@@ -9,17 +9,19 @@
   --color-bronze: #8c7248;
   --color-ivory: #f5f2eb;
   --color-stone: #9c978e;
-  --color-emerald-accent: #136a5f;
-  --color-emerald-deep: #0b3a34;
+  --color-emerald-accent: #26a69a;
+  --color-emerald-soft: #4db6ac;
+  --color-emerald-deep: #145e56;
   --font-display: "Cinzel", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --accent-emerald: #136a5f;
-  --accent-emerald-deep: #0b3a34;
-  --accent-emerald-glow: rgba(19, 106, 95, 0.35);
+  --accent-emerald: #26a69a;
+  --accent-emerald-soft: #4db6ac;
+  --accent-emerald-deep: #145e56;
+  --accent-emerald-glow: rgba(38, 166, 154, 0.42);
 }
 
 @layer base {
@@ -129,38 +131,48 @@
 
 /* Chapter 0 True Frosted Glass Control Deck */
 .hero-glass-deck {
-  background: rgba(18, 17, 20, 0.38);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid rgba(201, 179, 140, 0.32);
+  background: rgba(18, 17, 20, 0.42);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(201, 179, 140, 0.34);
+  border-top-color: rgba(230, 213, 184, 0.42);
   border-radius: 14px;
   box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.55),
-    0 18px 46px rgba(19, 106, 95, 0.16),
-    inset 0 1px 0 rgba(245, 242, 235, 0.14);
+    0 12px 40px rgba(0, 0, 0, 0.58),
+    0 20px 56px rgba(38, 166, 154, 0.24),
+    0 0 0 1px rgba(38, 166, 154, 0.12),
+    inset 0 1px 0 rgba(245, 242, 235, 0.16);
 }
 
 .hero-icon-orb {
   background: radial-gradient(
     circle at 42% 38%,
-    rgba(19, 106, 95, 0.42) 0%,
-    rgba(11, 58, 52, 0.58) 52%,
-    rgba(10, 10, 13, 0.85) 100%
+    rgba(77, 182, 172, 0.44) 0%,
+    rgba(38, 166, 154, 0.36) 36%,
+    rgba(20, 94, 86, 0.62) 66%,
+    rgba(10, 10, 13, 0.9) 100%
   );
-  border: 1px solid rgba(201, 179, 140, 0.5);
+  border: 1.5px solid rgba(201, 179, 140, 0.62);
   box-shadow:
     0 0 18px rgba(201, 179, 140, 0.24),
-    0 0 24px rgba(19, 106, 95, 0.22),
-    inset 0 0 10px rgba(19, 106, 95, 0.38),
-    inset 0 0 1px rgba(230, 213, 184, 0.45);
+    0 0 26px rgba(38, 166, 154, 0.32),
+    inset 0 0 12px rgba(77, 182, 172, 0.46),
+    inset 0 0 1px rgba(230, 213, 184, 0.52);
 }
 
-/* Understated deep emerald-teal live status pill */
+/* Crisp lighter emerald-teal live status pill */
 .badge-emerald-live {
-  background: rgba(11, 58, 52, 0.52);
-  border: 1px solid rgba(19, 106, 95, 0.65);
-  box-shadow: 0 0 14px rgba(19, 106, 95, 0.24);
-  color: #e6d5b8;
+  background: rgba(20, 94, 86, 0.52);
+  border: 1px solid rgba(38, 166, 154, 0.85);
+  box-shadow: 0 0 16px rgba(38, 166, 154, 0.28);
+  color: var(--accent-emerald-soft);
+}
+
+/* Crisp lighter emerald-teal category & status tag */
+.badge-emerald-tag {
+  background: rgba(20, 94, 86, 0.28);
+  border: 1px solid rgba(38, 166, 154, 0.55);
+  color: var(--accent-emerald-soft);
 }
 
 /* Weathered cuts, micro-slits, chipped edges & speckled grit mask punched through the gold wordmark */
@@ -226,6 +238,26 @@
   );
 }
 
+.gold-emerald-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(38, 166, 154, 0.55) 26%,
+    rgba(201, 179, 140, 0.55) 55%,
+    rgba(38, 166, 154, 0.5) 82%,
+    transparent 100%
+  );
+}
+
+.emerald-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(38, 166, 154, 0.45) 50%,
+    transparent 100%
+  );
+}
+
 /* Universal Seamless Image-Merge Masks & Gradients */
 .hero-backdrop-merge {
   background:
@@ -280,26 +312,49 @@
   filter: sepia(0.76) hue-rotate(-10deg) saturate(0.58) brightness(0.84) contrast(1.06);
 }
 
-/* Gentle atmospheric ambient glow (gold dominant + smoky deep emerald teal depth) */
+/* Gentle atmospheric ambient glow (gold dominant + crisp emerald teal depth) */
 .ambient-gold-halo {
   background:
     radial-gradient(
-      ellipse 48% 42% at 50% 44%,
-      rgba(201, 179, 140, 0.13) 0%,
-      rgba(140, 114, 72, 0.05) 45%,
+      ellipse 46% 40% at 50% 42%,
+      rgba(201, 179, 140, 0.14) 0%,
+      rgba(140, 114, 72, 0.06) 45%,
       transparent 72%
     ),
     radial-gradient(
-      ellipse 62% 38% at 24% 62%,
-      rgba(19, 106, 95, 0.16) 0%,
-      rgba(11, 58, 52, 0.08) 46%,
+      ellipse 52% 40% at 32% 48%,
+      rgba(38, 166, 154, 0.24) 0%,
+      rgba(20, 94, 86, 0.14) 44%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 52% 38% at 68% 48%,
+      rgba(38, 166, 154, 0.2) 0%,
+      rgba(20, 94, 86, 0.12) 44%,
+      transparent 74%
+    );
+}
+
+/* Visible emerald radial wash beneath the bottom frosted-glass bar and flanking edges */
+.hero-ambient-emerald {
+  background:
+    radial-gradient(
+      ellipse 42% 24% at 16% 94%,
+      rgba(38, 166, 154, 0.28) 0%,
+      rgba(20, 94, 86, 0.16) 46%,
       transparent 76%
     ),
     radial-gradient(
-      ellipse 56% 36% at 78% 58%,
-      rgba(19, 106, 95, 0.13) 0%,
-      rgba(11, 58, 52, 0.06) 44%,
-      transparent 74%
+      ellipse 42% 24% at 84% 94%,
+      rgba(38, 166, 154, 0.26) 0%,
+      rgba(20, 94, 86, 0.14) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 64% 18% at 50% 96%,
+      rgba(38, 166, 154, 0.18) 0%,
+      rgba(20, 94, 86, 0.1) 50%,
+      transparent 80%
     );
 }
 

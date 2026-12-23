@@ -13,6 +13,8 @@ interface GameArtworkProps {
 const LEGACY_TINTED_ASSETS = new Set([
   '/src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
   '/src/assets/images/cover_diary_story_1797996617017.jpg',
+  './src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
+  './src/assets/images/cover_diary_story_1797996617017.jpg',
 ]);
 
 /**

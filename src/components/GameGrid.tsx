@@ -1,4 +1,4 @@
-import { Heart, Play, Search, X } from 'lucide-react';
+import { ArrowRight, Heart, Play, Search, X } from 'lucide-react';
 import { GENRE_FILTERS, type GameEntry, type GenreCategory } from '../data/games';
 import { nexusAudio } from '../utils/audio';
 import { GameArtwork } from './GameArtwork';
@@ -67,9 +67,9 @@ export function GameGrid({
         hasRecentlyPlayed ? 'pt-10' : 'pt-28'
       }`}
     >
-      <div className="mb-9 flex flex-col justify-between gap-4 border-b border-[#C9B38C]/18 pb-7 md:flex-row md:items-end">
+      <div className="mb-9 flex flex-col justify-between gap-4 border-b border-[#26A69A]/25 pb-7 md:flex-row md:items-end">
         <div>
-          <p className="font-mono text-[10px] font-medium tracking-[0.28em] text-[#C9B38C] uppercase">
+          <p className="font-mono text-[10px] font-medium tracking-[0.28em] text-[#4DB6AC] uppercase">
             Curated Collection
           </p>
           <h1 className="font-display mt-2 text-3xl font-semibold tracking-[0.1em] text-[#F5F2EB] uppercase sm:text-5xl">
@@ -83,12 +83,12 @@ export function GameGrid({
       </div>
 
       {/* Refined Obsidian Filter Bar */}
-      <div className="glass-obsidian-subtle mb-10 space-y-4 rounded-sm p-5">
+      <div className="glass-obsidian-subtle mb-10 space-y-4 rounded-sm border-[#26A69A]/20 p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 md:max-w-md">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#9C978E]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4DB6AC]/80"
             />
             <input
               ref={searchInputRef}
@@ -97,7 +97,7 @@ export function GameGrid({
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search titles, genres, controls..."
               aria-label="Search games"
-              className="min-h-[42px] w-full rounded-sm border border-[#C9B38C]/20 bg-[#0A0A0D]/80 pr-9 pl-10 text-sm font-light text-[#F5F2EB] placeholder:text-[#9C978E]/60 focus:border-[#C9B38C] focus:outline-none"
+              className="min-h-[42px] w-full rounded-sm border border-[#C9B38C]/22 bg-[#0A0A0D]/80 pr-9 pl-10 text-sm font-light text-[#F5F2EB] placeholder:text-[#9C978E]/60 focus:border-[#26A69A] focus:outline-none focus:shadow-[0_0_14px_rgba(38,166,154,0.22)]"
             />
             {searchQuery && (
               <button
@@ -129,7 +129,9 @@ export function GameGrid({
                   }}
                   className={`font-mono min-h-[32px] cursor-pointer rounded-sm px-3.5 text-[10px] font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors ${
                     statusFilter === opt.id
-                      ? 'bg-[#C9B38C] text-[#0A0A0D]'
+                      ? opt.id === 'live'
+                        ? 'border border-[#26A69A]/70 bg-[#145E56]/55 text-[#4DB6AC]'
+                        : 'bg-[#C9B38C] text-[#0A0A0D]'
                       : 'text-[#9C978E] hover:text-[#F5F2EB]'
                   }`}
                 >
@@ -147,17 +149,17 @@ export function GameGrid({
               aria-pressed={showFavoritesOnly}
               className={`font-mono flex min-h-[40px] cursor-pointer items-center gap-2 rounded-sm border px-4 text-[10px] font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors ${
                 showFavoritesOnly
-                  ? 'border-[#E6D5B8]/65 bg-[#C9B38C]/15 text-[#E6D5B8]'
-                  : 'border-[#C9B38C]/20 bg-[#0A0A0D]/80 text-[#9C978E] hover:border-[#C9B38C]/50 hover:text-[#F5F2EB]'
+                  ? 'border-[#26A69A]/75 bg-[#145E56]/30 text-[#4DB6AC]'
+                  : 'border-[#C9B38C]/20 bg-[#0A0A0D]/80 text-[#9C978E] hover:border-[#26A69A]/55 hover:text-[#F5F2EB]'
               }`}
             >
-              <Heart className={`h-3.5 w-3.5 ${showFavoritesOnly ? 'fill-[#E6D5B8]' : ''}`} />
+              <Heart className={`h-3.5 w-3.5 ${showFavoritesOnly ? 'fill-[#4DB6AC] text-[#4DB6AC]' : ''}`} />
               Favorites ({favorites.length})
             </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-t border-[#C9B38C]/12 pt-3.5">
+        <div className="flex flex-wrap items-center gap-2 border-t border-[#26A69A]/18 pt-3.5">
           {GENRE_FILTERS.map((genre) => (
             <button
               key={genre}
@@ -168,8 +170,8 @@ export function GameGrid({
               }}
               className={`font-mono min-h-[34px] cursor-pointer rounded-sm border px-3.5 text-[10px] font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors ${
                 genreFilter === genre
-                  ? 'border-[#C9B38C] bg-[#C9B38C]/14 text-[#E6D5B8]'
-                  : 'border-transparent text-[#9C978E] hover:border-[#C9B38C]/25 hover:text-[#F5F2EB]'
+                  ? 'border-[#26A69A] bg-[#145E56]/38 text-[#4DB6AC] shadow-[0_0_12px_rgba(38,166,154,0.22)]'
+                  : 'border-transparent text-[#9C978E] hover:border-[#26A69A]/40 hover:text-[#F5F2EB]'
               }`}
             >
               {genre}
@@ -191,7 +193,7 @@ export function GameGrid({
               onStatusChange('all');
               if (showFavoritesOnly) onToggleFavoritesOnly();
             }}
-            className="font-mono mt-5 min-h-[42px] cursor-pointer border border-[#C9B38C]/60 bg-[#C9B38C]/12 px-6 text-[11px] font-medium tracking-[0.18em] text-[#E6D5B8] uppercase transition-colors hover:bg-[#C9B38C] hover:text-[#0A0A0D]"
+            className="font-mono mt-5 min-h-[42px] cursor-pointer border border-[#26A69A]/70 bg-[#145E56]/30 px-6 text-[11px] font-medium tracking-[0.18em] text-[#4DB6AC] uppercase transition-colors hover:bg-[#26A69A] hover:text-[#0A0A0D]"
           >
             Reset Filters
           </button>
@@ -203,7 +205,11 @@ export function GameGrid({
             const isFav = favorites.includes(game.id);
             return (
               <TiltCard key={game.id} maxTilt={3.5}>
-                <article className="glass-obsidian-subtle group relative flex h-full flex-col overflow-hidden rounded-sm transition-all hover:border-[#136A5F]/75 hover:shadow-[0_12px_36px_rgba(19,106,95,0.18)]">
+                <article className="glass-obsidian-subtle group relative flex h-full flex-col overflow-hidden rounded-sm transition-all duration-300 hover:border-[#26A69A]/80 hover:shadow-[0_14px_40px_rgba(38,166,154,0.22)]">
+                  {/* Soft emerald corner highlights on hover */}
+                  <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-10 h-3 w-3 border-t border-l border-[#4DB6AC]/0 transition-colors duration-300 group-hover:border-[#4DB6AC]/85" />
+                  <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 z-10 h-3 w-3 border-r border-b border-[#4DB6AC]/0 transition-colors duration-300 group-hover:border-[#4DB6AC]/85" />
+
                   {/* Seamlessly Merged Full-Bleed Card Artwork */}
                   <div
                     className="relative aspect-[16/10] cursor-pointer overflow-hidden"
@@ -221,22 +227,22 @@ export function GameGrid({
                         onToggleFavorite(game.id);
                       }}
                       aria-label={isFav ? `Unfavorite ${game.title}` : `Favorite ${game.title}`}
-                      className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/30 bg-[#0A0A0D]/70 text-[#E6D5B8] backdrop-blur-md transition-colors hover:border-[#E6D5B8]"
+                      className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/30 bg-[#0A0A0D]/70 text-[#E6D5B8] backdrop-blur-md transition-colors hover:border-[#26A69A] hover:text-[#4DB6AC]"
                     >
-                      <Heart className={`h-3.5 w-3.5 ${isFav ? 'fill-[#E6D5B8]' : ''}`} />
+                      <Heart className={`h-3.5 w-3.5 ${isFav ? 'fill-[#4DB6AC] text-[#4DB6AC]' : ''}`} />
                     </button>
                   </div>
 
                   {/* Editorial Card Body emerging seamlessly from bottom fade */}
                   <div className="relative -mt-6 flex flex-1 flex-col px-6 pb-6">
                     <div className="font-mono flex items-center gap-2 text-[10px] tracking-[0.18em] uppercase">
-                      <span className="truncate text-[#C9B38C]">{game.genre}</span>
-                      <span aria-hidden="true" className="text-[#8C7248]">
+                      <span className="badge-emerald-tag truncate rounded-full px-2 py-0.5 text-[9.5px]">{game.genre}</span>
+                      <span aria-hidden="true" className="text-[#26A69A]/70">
                         ·
                       </span>
                       {isPlayable ? (
                         <span className="badge-emerald-live inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#136A5F]" aria-hidden="true" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#26A69A] shadow-[0_0_8px_rgba(38,166,154,0.85)]" aria-hidden="true" />
                           Live
                         </span>
                       ) : (
@@ -258,13 +264,13 @@ export function GameGrid({
                     <div className="font-mono mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] tracking-[0.14em] text-[#9C978E]/85 uppercase">
                       {game.tags.map((tag, i) => (
                         <span key={tag} className="inline-flex items-center gap-2">
-                          {i > 0 && <span aria-hidden="true" className="text-[#8C7248]">·</span>}
+                          {i > 0 && <span aria-hidden="true" className="text-[#26A69A]/65">·</span>}
                           <span>{tag}</span>
                         </span>
                       ))}
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#C9B38C]/14 pt-4">
+                    <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#26A69A]/20 pt-4">
                       <button
                         type="button"
                         onClick={() => {
@@ -273,8 +279,8 @@ export function GameGrid({
                         }}
                         className={`font-mono inline-flex min-h-[40px] cursor-pointer items-center gap-2 px-5 text-[10px] font-medium tracking-[0.2em] whitespace-nowrap uppercase transition-all ${
                           isPlayable
-                            ? 'bg-[#C9B38C] text-[#0A0A0D] hover:bg-[#E6D5B8]'
-                            : 'border border-[#C9B38C]/45 bg-[#0A0A0D]/55 text-[#E6D5B8] hover:border-[#E6D5B8] hover:bg-[#C9B38C] hover:text-[#0A0A0D]'
+                            ? 'border border-[#C9B38C] bg-[#C9B38C] text-[#0A0A0D] hover:border-[#26A69A] hover:bg-[#E6D5B8] hover:shadow-[0_0_16px_rgba(38,166,154,0.34)]'
+                            : 'border border-[#C9B38C]/45 bg-[#0A0A0D]/55 text-[#E6D5B8] hover:border-[#26A69A] hover:bg-[#C9B38C] hover:text-[#0A0A0D]'
                         }`}
                       >
                         <Play className="h-3 w-3 fill-current" />
@@ -287,9 +293,10 @@ export function GameGrid({
                           nexusAudio.playClick();
                           onSelectGame(game);
                         }}
-                        className="font-mono cursor-pointer border-b border-transparent pb-0.5 text-[10px] tracking-[0.2em] text-[#9C978E] uppercase transition-colors hover:border-[#C9B38C] hover:text-[#F5F2EB]"
+                        className="font-mono group/det inline-flex cursor-pointer items-center gap-1.5 border-b border-transparent pb-0.5 text-[10px] tracking-[0.2em] text-[#9C978E] uppercase transition-colors hover:border-[#26A69A] hover:text-[#F5F2EB]"
                       >
                         Details
+                        <ArrowRight className="h-3 w-3 text-[#4DB6AC] transition-transform group-hover/det:translate-x-0.5" />
                       </button>
                     </div>
                   </div>
