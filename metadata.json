@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS ARCADE",
+  "description": "A cinematic, dark futuristic instant-play browser gaming platform featuring arcade classics, mythic action, interactive stories, and 3D fighting titles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

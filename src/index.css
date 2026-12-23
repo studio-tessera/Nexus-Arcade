@@ -1,0 +1,407 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #0a0a0d;
+  --color-obsidian-soft: #121216;
+  --color-gold: #c9b38c;
+  --color-gold-light: #e6d5b8;
+  --color-bronze: #8c7248;
+  --color-ivory: #f5f2eb;
+  --color-stone: #9c978e;
+  --color-emerald-accent: #136a5f;
+  --color-emerald-deep: #0b3a34;
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --accent-emerald: #136a5f;
+  --accent-emerald-deep: #0b3a34;
+  --accent-emerald-glow: rgba(19, 106, 95, 0.35);
+}
+
+@layer base {
+  html {
+    background-color: #0a0a0d;
+    color: #f5f2eb;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0a0a0d;
+    color: #f5f2eb;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #e6d5b8;
+    outline-offset: 2px;
+  }
+}
+
+/* Refined Obsidian Glass Surfaces */
+.glass-obsidian {
+  background: rgba(18, 18, 22, 0.72);
+  border: 1px solid rgba(201, 179, 140, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-obsidian-subtle {
+  background: rgba(18, 18, 22, 0.56);
+  border: 1px solid rgba(201, 179, 140, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-nav {
+  background: rgba(10, 10, 13, 0.76);
+  border-bottom: 1px solid rgba(201, 179, 140, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Brushed Ivory-to-Champagne-Gold Hero Display Text */
+.hero-gold-text {
+  background: linear-gradient(
+    180deg,
+    #f5f2eb 0%,
+    #e6d5b8 42%,
+    #c9b38c 74%,
+    #8c7248 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Monumental Tall Full-Width Distressed Industrial Poster Title (Layer 2) */
+.font-hero-poster {
+  font-family: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: 0.01em;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88 0.34' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.28'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -18deg,
+      rgba(10, 10, 13, 0.24) 0px,
+      rgba(10, 10, 13, 0.24) 1px,
+      transparent 1px,
+      transparent 29px
+    ),
+    linear-gradient(
+      180deg,
+      #f5f2eb 0%,
+      #e6d5b8 55%,
+      #b89d72 100%
+    );
+  background-blend-mode: overlay, soft-light, multiply, normal;
+  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 242, 235, 0.16);
+}
+
+.hero-subhead-geo {
+  font-family: "Orbitron", "Space Grotesk", sans-serif;
+  font-weight: 800;
+}
+
+/* Chapter 0 True Frosted Glass Control Deck */
+.hero-glass-deck {
+  background: rgba(18, 17, 20, 0.38);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(201, 179, 140, 0.32);
+  border-radius: 14px;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.55),
+    0 18px 46px rgba(19, 106, 95, 0.16),
+    inset 0 1px 0 rgba(245, 242, 235, 0.14);
+}
+
+.hero-icon-orb {
+  background: radial-gradient(
+    circle at 42% 38%,
+    rgba(19, 106, 95, 0.42) 0%,
+    rgba(11, 58, 52, 0.58) 52%,
+    rgba(10, 10, 13, 0.85) 100%
+  );
+  border: 1px solid rgba(201, 179, 140, 0.5);
+  box-shadow:
+    0 0 18px rgba(201, 179, 140, 0.24),
+    0 0 24px rgba(19, 106, 95, 0.22),
+    inset 0 0 10px rgba(19, 106, 95, 0.38),
+    inset 0 0 1px rgba(230, 213, 184, 0.45);
+}
+
+/* Understated deep emerald-teal live status pill */
+.badge-emerald-live {
+  background: rgba(11, 58, 52, 0.52);
+  border: 1px solid rgba(19, 106, 95, 0.65);
+  box-shadow: 0 0 14px rgba(19, 106, 95, 0.24);
+  color: #e6d5b8;
+}
+
+/* Weathered cuts, micro-slits, chipped edges & speckled grit mask punched through the gold wordmark */
+.hero-poster-distress-mask {
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cmask id='d'%3E%3Crect width='640' height='220' fill='%23fff'/%3E%3Cg stroke='%23000' fill='none' stroke-linecap='square'%3E%3Cpath d='M-4 36 L44 28 L66 32 L112 22' stroke-width='2.1' opacity='0.95'/%3E%3Cpath d='M78 148 L128 134 L152 138 L194 126' stroke-width='2.5' opacity='0.96'/%3E%3Cpath d='M162 12 L176 46 L172 62 L188 86' stroke-width='1.7' opacity='0.9'/%3E%3Cpath d='M254 188 L302 172 L322 176 L364 162' stroke-width='2.3' opacity='0.92'/%3E%3Cpath d='M422 24 L444 48 L438 66 L462 94' stroke-width='2.0' opacity='0.92'/%3E%3Cpath d='M488 158 L544 142 L568 146 L618 132' stroke-width='2.6' opacity='0.96'/%3E%3Cpath d='M576 18 L592 54 L608 72' stroke-width='1.6' opacity='0.88'/%3E%3Cpath d='M18 194 L72 178' stroke-width='1.7' opacity='0.84'/%3E%3Cpath d='M330 62 L396 44 L414 48' stroke-width='1.5' opacity='0.82'/%3E%3Cpath d='M210 98 L266 84' stroke-width='1.4' opacity='0.78'/%3E%3Cpath d='M512 88 L560 72' stroke-width='1.6' opacity='0.82'/%3E%3Cpath d='M126 76 L154 68 L178 71' stroke-width='1.2' opacity='0.72'/%3E%3Cpath d='M364 118 L408 106' stroke-width='1.3' opacity='0.76'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Cpolygon points='28,0 46,0 39,14 31,9' opacity='0.96'/%3E%3Cpolygon points='118,220 142,220 134,202 122,209' opacity='0.96'/%3E%3Cpolygon points='236,0 252,0 246,12' opacity='0.9'/%3E%3Cpolygon points='384,220 408,220 400,202 389,207' opacity='0.95'/%3E%3Cpolygon points='518,0 538,0 530,15 522,9' opacity='0.94'/%3E%3Cpolygon points='608,220 628,220 621,205 612,211' opacity='0.92'/%3E%3Ccircle cx='52' cy='68' r='2.0' opacity='0.92'/%3E%3Ccircle cx='61' cy='74' r='1.3' opacity='0.85'/%3E%3Ccircle cx='96' cy='42' r='1.7' opacity='0.88'/%3E%3Ccircle cx='144' cy='106' r='2.4' opacity='0.94'/%3E%3Ccircle cx='152' cy='112' r='1.4' opacity='0.8'/%3E%3Ccircle cx='198' cy='168' r='2.2' opacity='0.9'/%3E%3Ccircle cx='226' cy='54' r='1.8' opacity='0.86'/%3E%3Ccircle cx='278' cy='124' r='2.3' opacity='0.92'/%3E%3Ccircle cx='316' cy='38' r='1.6' opacity='0.82'/%3E%3Ccircle cx='354' cy='142' r='2.0' opacity='0.88'/%3E%3Ccircle cx='408' cy='96' r='2.6' opacity='0.95'/%3E%3Ccircle cx='418' cy='104' r='1.3' opacity='0.8'/%3E%3Ccircle cx='472' cy='48' r='2.1' opacity='0.92'/%3E%3Ccircle cx='504' cy='128' r='1.8' opacity='0.88'/%3E%3Ccircle cx='548' cy='62' r='2.4' opacity='0.92'/%3E%3Ccircle cx='586' cy='178' r='2.0' opacity='0.9'/%3E%3Ccircle cx='622' cy='98' r='1.6' opacity='0.84'/%3E%3Crect x='34' y='118' width='16' height='2.6' transform='rotate(-14 34 118)' opacity='0.9'/%3E%3Crect x='176' y='152' width='22' height='2.4' transform='rotate(-17 176 152)' opacity='0.94'/%3E%3Crect x='294' y='88' width='18' height='2.2' transform='rotate(-11 294 88)' opacity='0.84'/%3E%3Crect x='452' y='184' width='26' height='2.8' transform='rotate(-16 452 184)' opacity='0.95'/%3E%3Crect x='532' y='108' width='19' height='2.2' transform='rotate(-19 532 108)' opacity='0.88'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Crect width='640' height='220' fill='%23fff' mask='url(%23d)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      -21deg,
+      #000000 0px,
+      #000000 116px,
+      rgba(0, 0, 0, 0.14) 116px,
+      rgba(0, 0, 0, 0.14) 117.6px,
+      #000000 117.6px,
+      #000000 264px,
+      rgba(0, 0, 0, 0.22) 264px,
+      rgba(0, 0, 0, 0.22) 265.4px
+    ),
+    repeating-linear-gradient(
+      14deg,
+      #000000 0px,
+      #000000 183px,
+      rgba(0, 0, 0, 0.18) 183px,
+      rgba(0, 0, 0, 0.18) 184.3px,
+      #000000 184.3px,
+      #000000 341px
+    );
+  -webkit-mask-size: 640px 100%, 100% 100%, 100% 100%;
+  mask-size: 640px 100%, 100% 100%, 100% 100%;
+  -webkit-mask-repeat: repeat-x, no-repeat, no-repeat;
+  mask-repeat: repeat-x, no-repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cmask id='d'%3E%3Crect width='640' height='220' fill='%23fff'/%3E%3Cg stroke='%23000' fill='none' stroke-linecap='square'%3E%3Cpath d='M-4 36 L44 28 L66 32 L112 22' stroke-width='2.1' opacity='0.95'/%3E%3Cpath d='M78 148 L128 134 L152 138 L194 126' stroke-width='2.5' opacity='0.96'/%3E%3Cpath d='M162 12 L176 46 L172 62 L188 86' stroke-width='1.7' opacity='0.9'/%3E%3Cpath d='M254 188 L302 172 L322 176 L364 162' stroke-width='2.3' opacity='0.92'/%3E%3Cpath d='M422 24 L444 48 L438 66 L462 94' stroke-width='2.0' opacity='0.92'/%3E%3Cpath d='M488 158 L544 142 L568 146 L618 132' stroke-width='2.6' opacity='0.96'/%3E%3Cpath d='M576 18 L592 54 L608 72' stroke-width='1.6' opacity='0.88'/%3E%3Cpath d='M18 194 L72 178' stroke-width='1.7' opacity='0.84'/%3E%3Cpath d='M330 62 L396 44 L414 48' stroke-width='1.5' opacity='0.82'/%3E%3Cpath d='M210 98 L266 84' stroke-width='1.4' opacity='0.78'/%3E%3Cpath d='M512 88 L560 72' stroke-width='1.6' opacity='0.82'/%3E%3Cpath d='M126 76 L154 68 L178 71' stroke-width='1.2' opacity='0.72'/%3E%3Cpath d='M364 118 L408 106' stroke-width='1.3' opacity='0.76'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Cpolygon points='28,0 46,0 39,14 31,9' opacity='0.96'/%3E%3Cpolygon points='118,220 142,220 134,202 122,209' opacity='0.96'/%3E%3Cpolygon points='236,0 252,0 246,12' opacity='0.9'/%3E%3Cpolygon points='384,220 408,220 400,202 389,207' opacity='0.95'/%3E%3Cpolygon points='518,0 538,0 530,15 522,9' opacity='0.94'/%3E%3Cpolygon points='608,220 628,220 621,205 612,211' opacity='0.92'/%3E%3Ccircle cx='52' cy='68' r='2.0' opacity='0.92'/%3E%3Ccircle cx='61' cy='74' r='1.3' opacity='0.85'/%3E%3Ccircle cx='96' cy='42' r='1.7' opacity='0.88'/%3E%3Ccircle cx='144' cy='106' r='2.4' opacity='0.94'/%3E%3Ccircle cx='152' cy='112' r='1.4' opacity='0.8'/%3E%3Ccircle cx='198' cy='168' r='2.2' opacity='0.9'/%3E%3Ccircle cx='226' cy='54' r='1.8' opacity='0.86'/%3E%3Ccircle cx='278' cy='124' r='2.3' opacity='0.92'/%3E%3Ccircle cx='316' cy='38' r='1.6' opacity='0.82'/%3E%3Ccircle cx='354' cy='142' r='2.0' opacity='0.88'/%3E%3Ccircle cx='408' cy='96' r='2.6' opacity='0.95'/%3E%3Ccircle cx='418' cy='104' r='1.3' opacity='0.8'/%3E%3Ccircle cx='472' cy='48' r='2.1' opacity='0.92'/%3E%3Ccircle cx='504' cy='128' r='1.8' opacity='0.88'/%3E%3Ccircle cx='548' cy='62' r='2.4' opacity='0.92'/%3E%3Ccircle cx='586' cy='178' r='2.0' opacity='0.9'/%3E%3Ccircle cx='622' cy='98' r='1.6' opacity='0.84'/%3E%3Crect x='34' y='118' width='16' height='2.6' transform='rotate(-14 34 118)' opacity='0.9'/%3E%3Crect x='176' y='152' width='22' height='2.4' transform='rotate(-17 176 152)' opacity='0.94'/%3E%3Crect x='294' y='88' width='18' height='2.2' transform='rotate(-11 294 88)' opacity='0.84'/%3E%3Crect x='452' y='184' width='26' height='2.8' transform='rotate(-16 452 184)' opacity='0.95'/%3E%3Crect x='532' y='108' width='19' height='2.2' transform='rotate(-19 532 108)' opacity='0.88'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Crect width='640' height='220' fill='%23fff' mask='url(%23d)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      -21deg,
+      #000000 0px,
+      #000000 116px,
+      rgba(0, 0, 0, 0.14) 116px,
+      rgba(0, 0, 0, 0.14) 117.6px,
+      #000000 117.6px,
+      #000000 264px,
+      rgba(0, 0, 0, 0.22) 264px,
+      rgba(0, 0, 0, 0.22) 265.4px
+    ),
+    repeating-linear-gradient(
+      14deg,
+      #000000 0px,
+      #000000 183px,
+      rgba(0, 0, 0, 0.18) 183px,
+      rgba(0, 0, 0, 0.18) 184.3px,
+      #000000 184.3px,
+      #000000 341px
+    );
+}
+
+.gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 179, 140, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+/* Universal Seamless Image-Merge Masks & Gradients */
+.hero-backdrop-merge {
+  background:
+    radial-gradient(ellipse 78% 72% at 50% 44%, rgba(10, 10, 13, 0.08) 0%, rgba(10, 10, 13, 0.58) 66%, #0a0a0d 98%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.62) 0%, rgba(10, 10, 13, 0.12) 28%, rgba(10, 10, 13, 0.25) 68%, #0a0a0d 100%),
+    linear-gradient(90deg, #0a0a0d 0%, rgba(10, 10, 13, 0.35) 18%, transparent 45%, rgba(10, 10, 13, 0.35) 82%, #0a0a0d 100%);
+}
+
+/* Smooth bottom alpha mask so transparent PNG torso fades seamlessly into #0A0A0D */
+.hero-cutout-mask {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 68%,
+    rgba(0, 0, 0, 0.62) 82%,
+    rgba(0, 0, 0, 0) 93%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 68%,
+    rgba(0, 0, 0, 0.62) 82%,
+    rgba(0, 0, 0, 0) 93%
+  );
+}
+
+/* Full-screen chapter edge dissolve — zero hard image cutoffs */
+.chapter-merge-overlay {
+  background:
+    radial-gradient(ellipse 85% 80% at 56% 44%, rgba(10, 10, 13, 0.04) 0%, rgba(10, 10, 13, 0.42) 64%, rgba(10, 10, 13, 0.94) 100%),
+    linear-gradient(180deg, #0a0a0d 0%, rgba(10, 10, 13, 0.22) 18%, rgba(10, 10, 13, 0.14) 50%, rgba(10, 10, 13, 0.72) 78%, #0a0a0d 100%),
+    linear-gradient(90deg, rgba(10, 10, 13, 0.92) 0%, rgba(10, 10, 13, 0.56) 28%, rgba(10, 10, 13, 0.12) 56%, rgba(10, 10, 13, 0.58) 100%);
+}
+
+/* Card seamless dissolve into obsidian surface */
+.card-merge-overlay {
+  background:
+    radial-gradient(ellipse 92% 88% at 50% 42%, transparent 32%, rgba(10, 10, 13, 0.65) 100%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.48) 0%, transparent 24%, rgba(10, 10, 13, 0.22) 58%, #0a0a0d 100%),
+    linear-gradient(90deg, rgba(10, 10, 13, 0.42) 0%, transparent 18%, transparent 82%, rgba(10, 10, 13, 0.42) 100%);
+}
+
+/* Banner seamless dissolve inside Game Detail modal */
+.banner-merge-overlay {
+  background:
+    radial-gradient(ellipse 90% 85% at 50% 40%, transparent 25%, rgba(10, 10, 13, 0.75) 100%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.42) 0%, transparent 28%, rgba(10, 10, 13, 0.55) 70%, #0a0a0d 100%);
+}
+
+/* Warm antique-gold tone harmonization for legacy imagery */
+.warm-gold-grade {
+  filter: sepia(0.76) hue-rotate(-10deg) saturate(0.58) brightness(0.84) contrast(1.06);
+}
+
+/* Gentle atmospheric ambient glow (gold dominant + smoky deep emerald teal depth) */
+.ambient-gold-halo {
+  background:
+    radial-gradient(
+      ellipse 48% 42% at 50% 44%,
+      rgba(201, 179, 140, 0.13) 0%,
+      rgba(140, 114, 72, 0.05) 45%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 62% 38% at 24% 62%,
+      rgba(19, 106, 95, 0.16) 0%,
+      rgba(11, 58, 52, 0.08) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 56% 36% at 78% 58%,
+      rgba(19, 106, 95, 0.13) 0%,
+      rgba(11, 58, 52, 0.06) 44%,
+      transparent 74%
+    );
+}
+
+/* Smooth page enter transition */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Champagne gold slide progress hairline */
+@keyframes slide-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slide-progress linear forwards;
+}
+
+@keyframes nexus-spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-nexus-spin {
+  animation: nexus-spin 0.9s linear infinite;
+}
+
+@keyframes cue-float {
+  0%, 100% { transform: translateY(0); opacity: 0.72; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+.animate-cue-float {
+  animation: cue-float 2.2s ease-in-out infinite;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Obsidian & Bronze Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0d;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 179, 140, 0.28);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9b38c;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-slide-progress,
+  .animate-nexus-spin,
+  .animate-cue-float,
+  .animate-page-enter,
+  .animate-modal-enter {
+    animation: none !important;
+  }
+}
