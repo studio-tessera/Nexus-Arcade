@@ -83,7 +83,7 @@ export const gamesData: GameEntry[] = [
     coverImage: './src/assets/images/super_mario_preview_1.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      './src/assets/images/super_mario_preview_1.jpg',
+      './src/assets/images/super_mario_preview_hero_1.jpg',
       './src/assets/images/super_mario_preview_2.jpg',
     ],
     previewVideo: '',
@@ -106,7 +106,7 @@ export const gamesData: GameEntry[] = [
     coverImage: './src/assets/images/highway_runner_preview_1.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      './src/assets/images/highway_runner_preview_1.jpg',
+      './src/assets/images/highway_runner_preview_hero_1.jpg',
       './src/assets/images/highway_runner_preview_2.jpg',
     ],
     previewVideo: '',
@@ -129,7 +129,7 @@ export const gamesData: GameEntry[] = [
     coverImage: './src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      './src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
+      './src/assets/images/divyayudh_preview_1.jpg',
       '',
     ],
     previewVideo: '',
@@ -200,7 +200,7 @@ export const gamesData: GameEntry[] = [
     coverImage: './src/assets/images/cover_hockey_gold_1798001040272.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      './src/assets/images/cover_hockey_gold_1798001040272.jpg',
+      './src/assets/images/air_hockey_preview_1.jpg',
       '',
     ],
     previewVideo: '',
