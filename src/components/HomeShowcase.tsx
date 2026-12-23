@@ -384,14 +384,14 @@ export function HomeShowcase({
                         className="hero-wave-letter"
                         style={{ animationDelay: `${1.05 + idx * 0.09}s` }}
                       >
-                        <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(3.6rem,17vw,5.8rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.4rem,20vw,8rem)] lg:text-[clamp(7rem,16vw,18.5rem)]">
+                        <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(3.3rem,15.5vw,5.3rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.1rem,18.2vw,7.4rem)] lg:text-[clamp(6.4rem,14.8vw,17rem)]">
                           {char}
                         </span>
                       </span>
                     ))}
                   </span>
                   <span
-                    className="hidden shrink-0 lg:inline-block lg:w-[clamp(2.4rem,4.6vw,5.6rem)]"
+                    className="hidden shrink-0 lg:inline-block lg:w-[clamp(2.2rem,4.2vw,5.2rem)]"
                     aria-hidden="true"
                   />
                   <span className="inline-flex items-baseline leading-[0.8]">
@@ -401,7 +401,7 @@ export function HomeShowcase({
                         className="hero-wave-letter"
                         style={{ animationDelay: `${1.58 + idx * 0.09}s` }}
                       >
-                        <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(3.6rem,17vw,5.8rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.4rem,20vw,8rem)] lg:text-[clamp(7rem,16vw,18.5rem)]">
+                        <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(3.3rem,15.5vw,5.3rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.1rem,18.2vw,7.4rem)] lg:text-[clamp(6.4rem,14.8vw,17rem)]">
                           {char}
                         </span>
                       </span>
