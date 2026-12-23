@@ -70,8 +70,11 @@ export function Navbar({
           NEXUS <span className="text-[#C9B38C]">ARCADE</span>
         </button>
 
-        {/* Zone 2: Centered Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+        {/* Zone 2: Full-width Evenly Spaced Bold Navigation Links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden flex-1 items-center justify-evenly px-6 md:flex lg:px-12"
+        >
           {NAV_ITEMS.map((item) => {
             const active = currentPage === item.id;
             return (
@@ -81,8 +84,8 @@ export function Navbar({
                 onMouseEnter={() => nexusAudio.playHover()}
                 onClick={() => handleNav(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`font-mono relative shrink-0 cursor-pointer py-1.5 text-[11px] font-medium tracking-[0.18em] whitespace-nowrap uppercase transition-colors ${
-                  active ? 'text-[#E6D5B8]' : 'text-[#9C978E] hover:text-[#F5F2EB]'
+                className={`font-mono relative shrink-0 cursor-pointer py-1.5 text-[11.5px] font-bold tracking-[0.2em] whitespace-nowrap uppercase transition-colors ${
+                  active ? 'text-[#E6D5B8]' : 'text-[#C8C3B8] hover:text-[#F5F2EB]'
                 }`}
               >
                 {item.label}
