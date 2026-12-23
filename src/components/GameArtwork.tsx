@@ -10,13 +10,6 @@ interface GameArtworkProps {
   mergeMode?: 'full' | 'card' | 'banner' | 'none';
 }
 
-const LEGACY_TINTED_ASSETS = new Set([
-  '/src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
-  '/src/assets/images/cover_diary_story_1797996617017.jpg',
-  './src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
-  './src/assets/images/cover_diary_story_1797996617017.jpg',
-]);
-
 /**
  * Full-bleed game visual renderer with universal obsidian edge-merging and
  * warm obsidian/champagne-gold SVG fallback scenes for empty preview slots.
@@ -36,7 +29,6 @@ export function GameArtwork({
     '';
 
   const hasValidImage = Boolean(rawSrc) && failedSrc !== rawSrc;
-  const applyGoldGrade = Boolean(game.warmGrade) || LEGACY_TINTED_ASSETS.has(rawSrc);
 
   const mergeOverlayClass =
     mergeMode === 'full'
@@ -57,20 +49,10 @@ export function GameArtwork({
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailedSrc(rawSrc)}
-          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-            applyGoldGrade ? 'warm-gold-grade' : ''
-          }`}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       ) : (
         <ObsidianGoldScene game={game} slideIndex={slideIndex} />
-      )}
-
-      {/* Subtle warm bronze atmospheric glaze to unify contrast */}
-      {applyGoldGrade && hasValidImage && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0A0A0D]/40 via-[#8C7248]/14 to-[#C9B38C]/10 mix-blend-color"
-        />
       )}
 
       {/* Universal multi-directional seamless merge into #0A0A0D */}

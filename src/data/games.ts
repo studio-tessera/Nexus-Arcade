@@ -138,7 +138,6 @@ export const gamesData: GameEntry[] = [
     controls: 'WASD Move · Mouse Aim / Click Strike · Shift Dash · E Burst',
     featured: true,
     accent: 'gold',
-    warmGrade: true,
   },
   {
     id: 'ironman-rise-of-stark',
@@ -185,7 +184,6 @@ export const gamesData: GameEntry[] = [
     controls: 'Click / Tap Choices · Space Advance · Keys 1–4',
     featured: false,
     accent: 'bronze',
-    warmGrade: true,
   },
   {
     id: 'air-hockey',
