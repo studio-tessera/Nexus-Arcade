@@ -129,19 +129,24 @@
   font-weight: 800;
 }
 
-/* Chapter 0 True Frosted Glass Control Deck */
+/* Chapter 0 True Translucent Frosted Glass Control Deck */
 .hero-glass-deck {
-  background: rgba(18, 17, 20, 0.42);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border: 1px solid rgba(201, 179, 140, 0.34);
-  border-top-color: rgba(230, 213, 184, 0.42);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(16, 16, 20, 0.16) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%) brightness(1.08);
+  -webkit-backdrop-filter: blur(18px) saturate(165%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top-color: rgba(230, 213, 184, 0.45);
   border-radius: 14px;
   box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.58),
-    0 20px 56px rgba(38, 166, 154, 0.24),
-    0 0 0 1px rgba(38, 166, 154, 0.12),
-    inset 0 1px 0 rgba(245, 242, 235, 0.16);
+    0 14px 40px rgba(0, 0, 0, 0.38),
+    0 0 28px rgba(38, 166, 154, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .hero-icon-orb {
@@ -261,8 +266,8 @@
 /* Universal Seamless Image-Merge Masks & Gradients */
 .hero-backdrop-merge {
   background:
-    radial-gradient(ellipse 78% 72% at 50% 44%, rgba(10, 10, 13, 0.08) 0%, rgba(10, 10, 13, 0.58) 66%, #0a0a0d 98%),
-    linear-gradient(180deg, rgba(10, 10, 13, 0.62) 0%, rgba(10, 10, 13, 0.12) 28%, rgba(10, 10, 13, 0.25) 68%, #0a0a0d 100%),
+    radial-gradient(ellipse 78% 72% at 50% 44%, rgba(10, 10, 13, 0.08) 0%, rgba(10, 10, 13, 0.54) 66%, rgba(10, 10, 13, 0.9) 98%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.62) 0%, rgba(10, 10, 13, 0.12) 28%, rgba(10, 10, 13, 0.2) 68%, rgba(10, 10, 13, 0.52) 88%, rgba(10, 10, 13, 0.84) 100%),
     linear-gradient(90deg, #0a0a0d 0%, rgba(10, 10, 13, 0.35) 18%, transparent 45%, rgba(10, 10, 13, 0.35) 82%, #0a0a0d 100%);
 }
 
