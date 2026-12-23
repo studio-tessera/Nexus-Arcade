@@ -24,6 +24,20 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@800&family=Oswald:wght@700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@700&display=swap"
       rel="stylesheet"
     />
+    <!-- Preload hero character & backdrop so they appear immediately with no progressive lag -->
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/aistudio/hero_character.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./src/assets/images/hero_obsidian_backdrop_1798001036539.jpg"
+      fetchpriority="high"
+    />
   </head>
   <body class="bg-[#0A0A0D] text-[#F5F2EB] antialiased selection:bg-[#C9B38C]/30 selection:text-[#F5F2EB]">
     <div id="root"></div>

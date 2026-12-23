@@ -164,7 +164,9 @@ export function HomeShowcase({
   const isLegacySentinel =
     !rawCharSrc ||
     rawCharSrc === '/src/assets/images/hero_gold_sentinel_1798001038345.jpg' ||
-    rawCharSrc === '/assets/aistudio/FC22A72F-9C97-4C2B-A47B-87B4B99BF20C_04da38a0.png';
+    rawCharSrc === '/assets/aistudio/FC22A72F-9C97-4C2B-A47B-87B4B99BF20C_04da38a0.png' ||
+    rawCharSrc === '/assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png' ||
+    rawCharSrc === './assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png';
   const activeCharSrc = isLegacySentinel ? HERO_CONFIG.heroCharacterImage : rawCharSrc;
 
   return (
@@ -203,7 +205,8 @@ export function HomeShowcase({
               src={HERO_CONFIG.heroBackdropImage}
               alt=""
               loading="eager"
-              decoding="async"
+              decoding="sync"
+              fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setBackdropFailed(true)}
               className="h-full w-full object-cover opacity-85"
@@ -214,15 +217,10 @@ export function HomeShowcase({
           <div className="hero-backdrop-merge absolute inset-0" />
         </div>
 
-        {/* Soft warm gold halo + emerald shoulder wash behind center letters & character */}
+        {/* Soft warm champagne gold halo behind center letters & character */}
         <div
           aria-hidden="true"
           className="ambient-gold-halo pointer-events-none absolute inset-0 z-[1]"
-        />
-        {/* Layered emerald teal wash beneath the bottom frosted-glass bar & flanking edges */}
-        <div
-          aria-hidden="true"
-          className="hero-ambient-emerald pointer-events-none absolute inset-0 z-[1]"
         />
 
         {/* Hidden inline SVG filter for authentic battle-worn pitted edges & micro-breaks */}
@@ -338,7 +336,8 @@ export function HomeShowcase({
                 src={activeCharSrc}
                 alt="NEXUS ARCADE cyber vanguard character"
                 loading="eager"
-                decoding="async"
+                decoding="sync"
+                fetchPriority="high"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroCharFailed(true)}
                 className="h-full w-auto max-w-none object-contain object-bottom"

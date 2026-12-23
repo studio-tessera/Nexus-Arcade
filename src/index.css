@@ -312,50 +312,14 @@
   filter: sepia(0.76) hue-rotate(-10deg) saturate(0.58) brightness(0.84) contrast(1.06);
 }
 
-/* Gentle atmospheric ambient glow (gold dominant + crisp emerald teal depth) */
+/* Gentle atmospheric ambient glow (warm champagne gold only — no teal behind hero character) */
 .ambient-gold-halo {
-  background:
-    radial-gradient(
-      ellipse 46% 40% at 50% 42%,
-      rgba(201, 179, 140, 0.14) 0%,
-      rgba(140, 114, 72, 0.06) 45%,
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 40% at 32% 48%,
-      rgba(38, 166, 154, 0.24) 0%,
-      rgba(20, 94, 86, 0.14) 44%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 52% 38% at 68% 48%,
-      rgba(38, 166, 154, 0.2) 0%,
-      rgba(20, 94, 86, 0.12) 44%,
-      transparent 74%
-    );
-}
-
-/* Visible emerald radial wash beneath the bottom frosted-glass bar and flanking edges */
-.hero-ambient-emerald {
-  background:
-    radial-gradient(
-      ellipse 42% 24% at 16% 94%,
-      rgba(38, 166, 154, 0.28) 0%,
-      rgba(20, 94, 86, 0.16) 46%,
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 42% 24% at 84% 94%,
-      rgba(38, 166, 154, 0.26) 0%,
-      rgba(20, 94, 86, 0.14) 46%,
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 64% 18% at 50% 96%,
-      rgba(38, 166, 154, 0.18) 0%,
-      rgba(20, 94, 86, 0.1) 50%,
-      transparent 80%
-    );
+  background: radial-gradient(
+    ellipse 46% 40% at 50% 42%,
+    rgba(201, 179, 140, 0.14) 0%,
+    rgba(140, 114, 72, 0.06) 45%,
+    transparent 72%
+  );
 }
 
 /* Smooth page enter transition */
