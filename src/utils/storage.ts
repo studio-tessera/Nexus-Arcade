@@ -5,11 +5,16 @@ const KEYS = {
   INTRO_SEEN_LOCAL: 'nexus_arcade_intro_seen',
   SOUND_MUTED: 'nexus_arcade_sound_muted',
   FAVORITES: 'nexus_arcade_favorites',
-  CUSTOM_GAMES: 'nexus_arcade_games_override',
-  HERO_CHARACTER: 'nexus_arcade_hero_character',
+  CUSTOM_GAMES: 'nexus_arcade_games_override_v2',
+  HERO_CHARACTER: 'nexus_arcade_hero_character_v2',
   NOTIFICATIONS: 'nexus_arcade_notify_emails',
   RECENTLY_PLAYED: 'nexus_arcade_recently_played',
 } as const;
+
+const LEGACY_KEYS = [
+  'nexus_arcade_games_override',
+  'nexus_arcade_hero_character',
+] as const;
 
 export function hasSeenIntro(): boolean {
   try {
@@ -66,6 +71,9 @@ export function saveFavorites(ids: string[]): void {
 
 export function loadGamesOverride(): GameEntry[] | null {
   try {
+    for (const oldKey of LEGACY_KEYS) {
+      localStorage.removeItem(oldKey);
+    }
     const raw = localStorage.getItem(KEYS.CUSTOM_GAMES);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
