@@ -224,81 +224,28 @@ export function HomeShowcase({
           className="ambient-gold-halo pointer-events-none absolute inset-0 z-[1]"
         />
 
-        {/* Hidden inline SVG filter for authentic battle-worn pitted edges & micro-breaks */}
-        <svg
-          aria-hidden="true"
-          width="0"
-          height="0"
-          className="pointer-events-none absolute"
-        >
-          <defs>
-            <filter
-              id="nexus-distress-edges"
-              x="-6%"
-              y="-14%"
-              width="112%"
-              height="140%"
-              colorInterpolationFilters="sRGB"
-            >
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.055 0.14"
-                numOctaves="3"
-                seed="17"
-                result="chipNoise"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="chipNoise"
-                scale="2.8"
-                xChannelSelector="R"
-                yChannelSelector="G"
-                result="pittedEdges"
-              />
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.34 0.22"
-                numOctaves="2"
-                seed="42"
-                result="gritNoise"
-              />
-              <feColorMatrix
-                in="gritNoise"
-                type="matrix"
-                values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -14 0 0 0 11.05"
-                result="gritMask"
-              />
-              <feComposite
-                in="pittedEdges"
-                in2="gritMask"
-                operator="in"
-              />
-            </filter>
-          </defs>
-        </svg>
-
         {/* LAYER 2 (z-index: 2): Monumental tall edge-to-edge distressed NEXUS ARCADE at top: 18% */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-[18%] left-1/2 z-[2] w-[97%] -translate-x-1/2 text-center"
+          style={{ willChange: 'transform', transform: 'translate3d(-50%, 0, 0)' }}
         >
           <div
-            style={{
-              filter:
-                'drop-shadow(0 1px 0 rgba(245, 242, 235, 0.16)) drop-shadow(0 22px 48px rgba(0, 0, 0, 0.85))',
-              ...(parallaxEnabled
+            style={
+              parallaxEnabled
                 ? {
                     transform: `translate3d(${parallax.x * 8}px, ${parallax.y * 5}px, 0)`,
                     transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                    willChange: 'transform',
                   }
-                : {}),
-            }}
+                : { transform: 'translate3d(0, 0, 0)' }
+            }
           >
             <div
               className="hero-poster-distress-mask inline-block w-full origin-top"
               style={{
-                filter: 'url(#nexus-distress-edges)',
-                transform: 'scaleY(1.42) scaleX(1.04)',
+                transform: 'scaleY(1.42) scaleX(1.04) translateZ(0)',
+                filter: 'drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78))',
               }}
             >
               <div className="font-hero-poster select-none flex flex-col items-center justify-center gap-1 uppercase sm:gap-1.5 lg:flex-row lg:gap-0 lg:whitespace-nowrap">
