@@ -352,7 +352,7 @@ export function HomeShowcase({
         {/* LAYER 2 (z-index: 2): Monumental tall edge-to-edge distressed NEXUS ARCADE at top: 18% */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[18%] left-1/2 z-[2] w-[97%] -translate-x-1/2 text-center"
+          className="pointer-events-none absolute top-[11%] left-1/2 z-[2] w-[97%] -translate-x-1/2 text-center md:top-[18%]"
         >
           <div
             style={
@@ -366,9 +366,8 @@ export function HomeShowcase({
           >
             <div className="animate-hero-title-in">
               <div
-                className="hero-poster-distress-mask inline-block w-full origin-top"
+                className="hero-poster-distress-mask hero-poster-scale inline-block w-full origin-top"
                 style={{
-                  transform: 'scaleY(1.42) scaleX(1.04)',
                   filter: 'drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78))',
                 }}
               >
@@ -377,7 +376,7 @@ export function HomeShowcase({
                     {'NEXUS'.split('').map((char, idx) => (
                       <span
                         key={`nexus-${idx}`}
-                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
+                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(3.1rem,15vw,5.2rem)] leading-[0.8] tracking-[0.01em] md:text-[clamp(4.2rem,19vw,7.5rem)] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
                         style={{ animationDelay: `${1.35 + idx * 0.11}s` }}
                       >
                         {char}
@@ -389,7 +388,7 @@ export function HomeShowcase({
                     {'ARCADE'.split('').map((char, idx) => (
                       <span
                         key={`arcade-${idx}`}
-                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
+                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(3.1rem,15vw,5.2rem)] leading-[0.8] tracking-[0.01em] md:text-[clamp(4.2rem,19vw,7.5rem)] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
                         style={{ animationDelay: `${1.35 + (idx + 5) * 0.11}s` }}
                       >
                         {char}
@@ -407,7 +406,7 @@ export function HomeShowcase({
 
         {/* LAYER 3 (z-index: 3): Commanding character cutout anchored to bottom: 0 behind the frosted-glass bar */}
         <div
-          className="animate-hero-char-rise pointer-events-none absolute bottom-0 left-1/2 z-[3] h-[92vh] max-h-[980px] -translate-x-1/2"
+          className="animate-hero-char-rise pointer-events-none absolute bottom-0 left-1/2 z-[3] h-[56svh] max-h-[980px] -translate-x-1/2 md:h-[92vh]"
         >
           <div
             className="flex h-full items-end justify-center"
@@ -438,10 +437,16 @@ export function HomeShowcase({
           </div>
         </div>
 
+        {/* Mobile-only dark readability scrim behind hero text columns */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[60%] bg-gradient-to-t from-[#0A0A0D]/95 via-[#0A0A0D]/62 to-transparent md:hidden"
+        />
+
         {/* Left & Right Framing Editorial Columns (z-index: 4) */}
-        <div className="relative z-[4] mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-6 pt-28 pb-[310px] sm:px-10 md:pb-[210px] lg:flex-row lg:items-end lg:justify-between lg:pb-[132px]">
+        <div className="relative z-[4] mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pt-[31svh] pb-5 sm:px-10 md:pt-28 md:pb-[210px] lg:flex-row lg:items-end lg:justify-between lg:pb-[132px]">
           {/* Left Framing Column */}
-          <div className="animate-hero-left max-w-md space-y-3.5 lg:mb-6">
+          <div className="animate-hero-left max-w-md space-y-2.5 md:space-y-3.5 lg:mb-6">
             <h2
               className="hero-subhead-geo text-[#E6D5B8] uppercase"
               style={{
@@ -485,7 +490,7 @@ export function HomeShowcase({
           </div>
 
           {/* Right Framing Column (no auto-scroll toggle on Hero) */}
-          <div className="animate-hero-right mt-8 max-w-xs space-y-3 lg:mt-0 lg:mb-6 lg:text-right">
+          <div className="animate-hero-right mt-5 max-w-xs space-y-1.5 md:mt-8 md:space-y-3 lg:mt-0 lg:mb-6 lg:text-right">
             <p className="font-display text-sm font-semibold tracking-[0.22em] text-[#E6D5B8] uppercase sm:text-base">
               Play Beyond Limits
             </p>
@@ -498,10 +503,9 @@ export function HomeShowcase({
 
         {/* Bottom Floating True Frosted-Glass Control Deck (z-index: 4) */}
         <div
-          className="animate-hero-deck absolute bottom-[18px] left-1/2 z-[4] max-w-[1440px] -translate-x-1/2"
-          style={{ width: 'calc(100% - 48px)' }}
+          className="animate-hero-deck hero-deck-pos relative z-[4] mx-auto mb-5 max-w-[1440px] md:absolute md:bottom-[18px] md:left-1/2 md:mx-0 md:mb-0 md:-translate-x-1/2"
         >
-          <div className="hero-glass-deck sheen-sweep relative overflow-hidden px-5 py-3.5 sm:px-7 sm:py-4">
+          <div className="hero-glass-deck sheen-sweep relative overflow-hidden px-4 py-3 sm:px-7 sm:py-4 md:px-5 md:py-3.5">
             {/* Animated gold-to-purple top edge beam highlight */}
             <span
               aria-hidden="true"
@@ -676,16 +680,16 @@ export function HomeShowcase({
                 <div
                   key={block.label}
                   style={{ transitionDelay: `${idx * 105}ms` }}
-                  className={`transition-highlight-item highlight-reveal flex flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-7 ${
+                  className={`transition-highlight-item highlight-reveal flex flex-col items-center justify-center px-3 py-5 text-center sm:px-6 sm:py-7 ${
                     highlightsVisible ? 'is-visible' : ''
                   } ${idx % 2 === 1 ? 'border-l border-white/[0.06]' : ''} ${
                     idx >= 2 ? 'border-t border-white/[0.06] lg:border-t-0 lg:border-l' : ''
                   }`}
                 >
-                  <span className="transition-highlight-value font-display tabular-nums text-xl font-semibold tracking-[0.08em] text-[#C9B38C] sm:text-2xl lg:text-[1.7rem]">
+                  <span className="transition-highlight-value font-display tabular-nums text-lg font-semibold tracking-[0.06em] text-[#C9B38C] sm:text-2xl md:tracking-[0.08em] lg:text-[1.7rem]">
                     {displayValue}
                   </span>
-                  <span className="transition-highlight-label font-mono mt-1.5 text-[10px] font-medium tracking-[0.18em] text-[#F5F2EB]/85 uppercase sm:text-[10.5px]">
+                  <span className="transition-highlight-label font-mono mt-1.5 text-[9.5px] font-medium tracking-[0.14em] text-[#F5F2EB]/85 uppercase sm:text-[10.5px] md:tracking-[0.18em]">
                     {block.label}
                   </span>
                 </div>
@@ -697,7 +701,7 @@ export function HomeShowcase({
         {/* 3. Short Manifesto / Vibe Line (Kinetic word-by-word masked bottom reveal) */}
         <div
           ref={manifestoRef}
-          className={`mx-auto max-w-3xl px-6 py-7 text-center sm:py-8 ${
+          className={`mx-auto max-w-3xl px-5 py-6 text-center sm:px-6 sm:py-8 ${
             manifestoVisible ? 'manifesto-visible' : ''
           }`}
         >
@@ -780,8 +784,14 @@ export function HomeShowcase({
               </div>
             </div>
 
+            {/* Mobile-only lower scrim for crisp text legibility on portrait phones */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[62%] bg-gradient-to-t from-[#0A0A0D]/92 via-[#0A0A0D]/55 to-transparent md:hidden"
+            />
+
             {/* Understated Editorial Typography inside Softly Faded Lower-Left Zone */}
-            <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-6 pt-28 pb-14 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:pb-16">
+            <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 pt-24 pb-20 sm:px-10 md:gap-8 md:pt-28 md:pb-14 lg:flex-row lg:items-end lg:justify-between lg:pb-16">
               <ScrollReveal variant="left" className="max-w-2xl space-y-4">
                 {/* Unboxed metadata line */}
                 <div className="font-mono flex flex-wrap items-center gap-3 text-[11px] tracking-[0.22em] uppercase">

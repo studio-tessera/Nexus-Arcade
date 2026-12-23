@@ -59,7 +59,7 @@ export function Navbar({
         />
       </div>
 
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"

@@ -786,6 +786,25 @@
   will-change: transform;
 }
 
+/* Mobile-only scale & deck width adjustments (iPad >=768px and desktop remain 100% identical) */
+.hero-poster-scale {
+  transform: scaleY(1.42) scaleX(1.04);
+}
+
+.hero-deck-pos {
+  width: calc(100% - 48px);
+}
+
+@media (max-width: 767px) {
+  .hero-poster-scale {
+    transform: scaleY(1.18) scaleX(1);
+  }
+
+  .hero-deck-pos {
+    width: calc(100% - 24px);
+  }
+}
+
 @keyframes transition-ready-in {
   from { opacity: 0; transform: translate3d(0, 14px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
