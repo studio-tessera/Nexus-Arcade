@@ -74,8 +74,8 @@ export default function App() {
     nexusAudio.setMuted(initial);
     return initial;
   });
-  // Start completely calm on Chapter 0 (Hero); auto-scroll begins only when clicking Continue (→)
-  const [autoScroll, setAutoScroll] = useState<boolean>(false);
+  // Auto-scroll is always active unless the player manually toggles it off
+  const [autoScroll, setAutoScroll] = useState<boolean>(true);
   const [homeChapter, setHomeChapter] = useState<number>(0);
 
   const [games, setGames] = useState<GameEntry[]>(() => hydrateGames(loadGamesOverride() ?? gamesData));
@@ -379,7 +379,7 @@ export default function App() {
 
       {/* Minimal Floating Auto-Scroll & Sound Toggle */}
       <div className="fixed right-4 bottom-4 z-30 flex items-center gap-2 sm:right-6 sm:bottom-6">
-        {currentPage === 'home' && homeChapter > 0 && (
+        {currentPage === 'home' && (
           <button
             type="button"
             onClick={handleToggleAutoScroll}

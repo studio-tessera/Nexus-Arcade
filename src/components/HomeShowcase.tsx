@@ -83,7 +83,7 @@ export function HomeShowcase({
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const isRunning = autoScroll && activeChapter > 0;
+  const isRunning = autoScroll;
   const totalChapters = games.length + 1;
 
   useEffect(() => {
@@ -240,11 +240,16 @@ export function HomeShowcase({
     return () => observer.disconnect();
   }, [games.length, onActiveChapterChange]);
 
-  // 2-slide horizontal loop (Slide 1 -> Slide 2) then vertical auto-scroll through Games 1..6 (loops back to Game 01)
+  // Continuous loop: Hero -> Game 01 (Slide 1 -> Slide 2) -> ... -> Game 06 -> Game 01
+  // Only stops when the player manually toggles the auto-scroll button off.
   useEffect(() => {
-    if (!isRunning || games.length === 0 || activeChapter === 0) return;
+    if (!isRunning || games.length === 0) return;
 
     const timer = window.setTimeout(() => {
+      if (activeChapter === 0) {
+        scrollToChapter(1);
+        return;
+      }
       const game = games[activeChapter - 1];
       if (!game) {
         scrollToChapter(1);
