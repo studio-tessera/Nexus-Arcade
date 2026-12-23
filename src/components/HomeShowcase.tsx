@@ -371,25 +371,28 @@ export function HomeShowcase({
                   filter: 'drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78))',
                 }}
               >
-                <div className="select-none flex flex-col items-center justify-center gap-1 uppercase sm:gap-1.5 lg:flex-row lg:gap-0 lg:whitespace-nowrap">
+                <div className="select-none flex w-full flex-col items-center justify-center gap-1 uppercase sm:gap-1.5 lg:flex-row lg:gap-0 lg:whitespace-nowrap">
                   <span className="inline-flex items-baseline leading-[0.8]">
                     {'NEXUS'.split('').map((char, idx) => (
                       <span
                         key={`nexus-${idx}`}
-                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(3.1rem,15vw,5.2rem)] leading-[0.8] tracking-[0.01em] md:text-[clamp(4.2rem,19vw,7.5rem)] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
-                        style={{ animationDelay: `${1.35 + idx * 0.11}s` }}
+                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(3.3rem,15.5vw,5.4rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.2rem,19vw,7.5rem)] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
+                        style={{ animationDelay: `${1.05 + idx * 0.1}s` }}
                       >
                         {char}
                       </span>
                     ))}
                   </span>
-                  <span className="hidden lg:inline lg:w-[0.22em]" aria-hidden="true" />
+                  <span
+                    className="hidden shrink-0 lg:inline-block lg:w-[clamp(2.2rem,4.2vw,5.2rem)]"
+                    aria-hidden="true"
+                  />
                   <span className="inline-flex items-baseline leading-[0.8]">
                     {'ARCADE'.split('').map((char, idx) => (
                       <span
                         key={`arcade-${idx}`}
-                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(3.1rem,15vw,5.2rem)] leading-[0.8] tracking-[0.01em] md:text-[clamp(4.2rem,19vw,7.5rem)] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
-                        style={{ animationDelay: `${1.35 + (idx + 5) * 0.11}s` }}
+                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(3.3rem,15.5vw,5.4rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.2rem,19vw,7.5rem)] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
+                        style={{ animationDelay: `${1.62 + idx * 0.1}s` }}
                       >
                         {char}
                       </span>

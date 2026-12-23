@@ -816,29 +816,21 @@
 
 /* Smooth continuous left-to-right wave pulse on individual NEXUS ARCADE letters */
 @keyframes hero-letter-wave {
-  0%, 26%, 100% {
+  0% {
     transform: scale(1);
     filter: brightness(1);
   }
-  12% {
-    transform: scale(1.12);
-    filter: brightness(1.32);
+  11% {
+    transform: scale(1.22);
+    filter: brightness(1.38);
+  }
+  24%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
   }
 }
 
-.hero-wave-letter {
-  display: inline-block;
-  transform-origin: center bottom;
-  will-change: transform, filter;
-  animation: hero-letter-wave 3.8s ease-in-out infinite;
-}
-
-/* Faint periodic metallic sheen sweeping across hero poster title */
-@keyframes hero-gold-sheen {
-  0%, 72% { background-position: 0% 0%, 0% 0%, -180% 0%, 0% 0%; }
-  92%, 100% { background-position: 0% 0%, 0% 0%, 260% 0%, 0% 0%; }
-}
-
+/* Faint metallic distressed gold texture for hero poster letters (no conflicting animation shorthand) */
 .hero-gold-sheen-layer {
   background-image:
     repeating-linear-gradient(
@@ -858,7 +850,7 @@
     linear-gradient(
       115deg,
       transparent 35%,
-      rgba(255, 248, 228, 0.42) 50%,
+      rgba(255, 248, 228, 0.28) 50%,
       transparent 65%
     ),
     linear-gradient(
@@ -867,10 +859,16 @@
       #e6d5b8 55%,
       #b89d72 100%
     );
-  background-size: 100% 100%, 100% 100%, 220% 100%, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   background-repeat: repeat, repeat, no-repeat, no-repeat;
   background-blend-mode: soft-light, multiply, screen, normal;
-  animation: hero-gold-sheen 7.5s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite;
+}
+
+.hero-wave-letter {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, filter;
+  animation: hero-letter-wave 3.6s ease-in-out both infinite;
 }
 
 /* Platform Highlights staggered blur-to-sharp reveal */
