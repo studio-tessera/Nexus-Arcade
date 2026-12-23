@@ -279,7 +279,7 @@ export function GameGrid({
                             nexusAudio.playLaunch();
                             onPlayGame(game);
                           }}
-                          className={`font-mono btn-kinetic inline-flex min-h-[40px] cursor-pointer items-center gap-2 px-5 text-[10px] font-medium tracking-[0.2em] whitespace-nowrap uppercase ${
+                          className={`font-mono btn-kinetic btn-spring inline-flex min-h-[40px] cursor-pointer items-center gap-2 px-5 text-[10px] font-medium tracking-[0.2em] whitespace-nowrap uppercase ${
                             isPlayable
                               ? 'border border-[#C9B38C] bg-[#C9B38C] text-[#0A0A0D] hover:border-[#7E57A6] hover:bg-[#E6D5B8] hover:shadow-[0_0_20px_rgba(126,87,166,0.42)]'
                               : 'border border-[#C9B38C]/45 bg-[#0A0A0D]/55 text-[#E6D5B8] hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D]'

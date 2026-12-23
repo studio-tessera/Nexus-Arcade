@@ -36,11 +36,16 @@ const MARQUEE_ITEMS = [
 ] as const;
 
 const PLATFORM_HIGHLIGHTS = [
-  { value: '06', label: 'CURATED ARCADE GAMES' },
-  { value: '60 FPS', label: 'HTML5 ENGINE' },
-  { value: 'MULTI-INPUT', label: 'KEYBOARD, TOUCH & HANDCAM' },
-  { value: '0 INSTALLS', label: 'PLAY DIRECTLY IN BROWSER' },
+  { value: '06', target: 6, pad: 2, suffix: '', label: 'CURATED ARCADE GAMES' },
+  { value: '60 FPS', target: 60, pad: 0, suffix: ' FPS', label: 'HTML5 ENGINE' },
+  { value: 'MULTI-INPUT', target: null, pad: 0, suffix: '', label: 'KEYBOARD, TOUCH & HANDCAM' },
+  { value: '0 INSTALLS', target: null, pad: 0, suffix: '', label: 'PLAY DIRECTLY IN BROWSER' },
 ] as const;
+
+const MANIFESTO_WORDS =
+  'Built for instant adrenaline. Experience precision physics, hand-tracked controls, and next-gen browser gaming—no downloads, no limits.'.split(
+    ' '
+  );
 
 /**
  * NEXUS ARCADE Obsidian, Gold & Deep Emerald Homepage:
@@ -65,8 +70,14 @@ export function HomeShowcase({
   const [parallaxEnabled, setParallaxEnabled] = useState(false);
   const [heroCharFailed, setHeroCharFailed] = useState(false);
   const [backdropFailed, setBackdropFailed] = useState(false);
+  const [highlightsVisible, setHighlightsVisible] = useState(false);
+  const [manifestoVisible, setManifestoVisible] = useState(false);
+  const [highlightCounts, setHighlightCounts] = useState<[number, number]>([0, 0]);
 
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+  const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
+  const highlightsRef = useRef<HTMLDivElement | null>(null);
+  const manifestoRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
   const startingShowcaseUntilRef = useRef<number>(0);
   const prefersReduced =
@@ -85,6 +96,108 @@ export function HomeShowcase({
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setParallaxEnabled(finePointer && !reduced);
   }, []);
+
+  // Scroll-velocity boost on the infinite marquee (pure playbackRate modulation, 0 React re-renders)
+  useEffect(() => {
+    if (prefersReduced) return;
+    let lastScrollY = window.scrollY;
+    let lastTime = performance.now();
+    let targetRate = 1;
+    let currentRate = 1;
+    let rafId = 0;
+
+    const handleScroll = () => {
+      const now = performance.now();
+      const dt = Math.max(16, now - lastTime);
+      const dy = Math.abs(window.scrollY - lastScrollY);
+      const velocity = dy / dt; // px per ms
+      targetRate = Math.min(2.8, 1 + velocity * 0.9);
+      lastScrollY = window.scrollY;
+      lastTime = now;
+    };
+
+    const tick = () => {
+      currentRate += (targetRate - currentRate) * 0.08;
+      targetRate += (1 - targetRate) * 0.06;
+      const track = marqueeTrackRef.current;
+      if (track && typeof track.getAnimations === 'function') {
+        const anims = track.getAnimations();
+        if (anims[0] && anims[0].playState === 'running') {
+          anims[0].playbackRate = currentRate;
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [prefersReduced]);
+
+  // Platform Highlights scroll-triggered staggered reveal & fast count-up (once)
+  useEffect(() => {
+    const node = highlightsRef.current;
+    if (!node) return;
+    if (prefersReduced) {
+      setHighlightsVisible(true);
+      setHighlightCounts([6, 60]);
+      return;
+    }
+
+    let rafId = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        setHighlightsVisible(true);
+        observer.disconnect();
+
+        const start = performance.now();
+        const duration = 900;
+        const step = (now: number) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setHighlightCounts([Math.round(eased * 6), Math.round(eased * 60)]);
+          if (p < 1) {
+            rafId = window.requestAnimationFrame(step);
+          }
+        };
+        rafId = window.requestAnimationFrame(step);
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [prefersReduced]);
+
+  // Manifesto kinetic word-by-word reveal on scroll (once)
+  useEffect(() => {
+    const node = manifestoRef.current;
+    if (!node) return;
+    if (prefersReduced) {
+      setManifestoVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setManifestoVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [prefersReduced]);
 
   const scrollToChapter = useCallback(
     (idx: number) => {
@@ -212,8 +325,8 @@ export function HomeShowcase({
           style={
             parallaxEnabled
               ? {
-                  transform: `translate3d(${parallax.x * -10}px, ${parallax.y * -8}px, 0) scale(1.05)`,
-                  transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: `translate3d(${parallax.x * -12}px, ${parallax.y * -9}px, 0) scale(1.06)`,
+                  transition: 'transform 0.38s cubic-bezier(0.16, 1, 0.3, 1)',
                 }
               : undefined
           }
@@ -227,7 +340,7 @@ export function HomeShowcase({
               fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setBackdropFailed(true)}
-              className="animate-hero-breathe h-full w-full object-cover opacity-95"
+              className="animate-hero-bg-fade animate-hero-breathe h-full w-full object-cover opacity-95"
             />
           ) : (
             <div className="ambient-gold-halo h-full w-full bg-[#0A0A0D]" />
@@ -250,27 +363,29 @@ export function HomeShowcase({
             style={
               parallaxEnabled
                 ? {
-                    transform: `translate3d(${parallax.x * 8}px, ${parallax.y * 5}px, 0)`,
-                    transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                    transform: `translate3d(${parallax.x * 9}px, ${parallax.y * 6}px, 0)`,
+                    transition: 'transform 0.34s cubic-bezier(0.16, 1, 0.3, 1)',
                   }
                 : undefined
             }
           >
-            <div
-              className="hero-poster-distress-mask inline-block w-full origin-top"
-              style={{
-                transform: 'scaleY(1.42) scaleX(1.04)',
-                filter: 'drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78))',
-              }}
-            >
-              <div className="select-none flex flex-col items-center justify-center gap-1 uppercase sm:gap-1.5 lg:flex-row lg:gap-0 lg:whitespace-nowrap">
-                <span className="font-hero-poster inline-block text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
-                  NEXUS
-                </span>
-                <span className="hidden lg:inline lg:w-[0.22em]" aria-hidden="true" />
-                <span className="font-hero-poster inline-block text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
-                  ARCADE
-                </span>
+            <div className="animate-hero-title-in">
+              <div
+                className="hero-poster-distress-mask inline-block w-full origin-top"
+                style={{
+                  transform: 'scaleY(1.42) scaleX(1.04)',
+                  filter: 'drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78))',
+                }}
+              >
+                <div className="select-none flex flex-col items-center justify-center gap-1 uppercase sm:gap-1.5 lg:flex-row lg:gap-0 lg:whitespace-nowrap">
+                  <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
+                    NEXUS
+                  </span>
+                  <span className="hidden lg:inline lg:w-[0.22em]" aria-hidden="true" />
+                  <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
+                    ARCADE
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -281,15 +396,15 @@ export function HomeShowcase({
 
         {/* LAYER 3 (z-index: 3): Commanding character cutout anchored to bottom: 0 behind the frosted-glass bar */}
         <div
-          className="pointer-events-none absolute bottom-0 left-1/2 z-[3] h-[92vh] max-h-[980px] -translate-x-1/2"
+          className="animate-hero-char-rise pointer-events-none absolute bottom-0 left-1/2 z-[3] h-[92vh] max-h-[980px] -translate-x-1/2"
         >
           <div
             className="flex h-full items-end justify-center"
             style={
               parallaxEnabled
                 ? {
-                    transform: `translate3d(${parallax.x * 16}px, ${parallax.y * 10}px, 0)`,
-                    transition: 'transform 0.32s cubic-bezier(0.16, 1, 0.3, 1)',
+                    transform: `translate3d(${parallax.x * 20}px, ${parallax.y * 12}px, 0)`,
+                    transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                   }
                 : undefined
             }
@@ -303,7 +418,7 @@ export function HomeShowcase({
                 fetchPriority="high"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroCharFailed(true)}
-                className="h-full w-auto max-w-none object-contain object-bottom"
+                className="animate-hero-char-float h-full w-auto max-w-none object-contain object-bottom"
                 style={{
                   filter: 'drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65))',
                 }}
@@ -350,7 +465,7 @@ export function HomeShowcase({
                   nexusAudio.playLaunch();
                   onExploreLibrary();
                 }}
-                className="font-mono btn-kinetic group inline-flex min-h-[44px] cursor-pointer items-center gap-3 border border-[#C9B38C]/65 bg-[#0A0A0D]/55 px-6 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_24px_rgba(126,87,166,0.42)]"
+                className="font-mono btn-kinetic btn-spring group inline-flex min-h-[44px] cursor-pointer items-center gap-3 border border-[#C9B38C]/65 bg-[#0A0A0D]/55 px-6 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_24px_rgba(126,87,166,0.42)]"
               >
                 Explore Library
                 <ArrowRight className="animate-arrow-nudge h-3.5 w-3.5 text-[#A584C8] transition-colors group-hover:text-[#0A0A0D]" />
@@ -405,7 +520,7 @@ export function HomeShowcase({
               <div className="grid min-w-0 flex-1 grid-cols-1 gap-3.5 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#7E57A6]/25">
                 {/* Stat Module 1: Radar / Wireframe */}
                 <div className="group flex min-w-0 items-center gap-3 md:pr-4 lg:gap-3.5 lg:pr-5">
-                  <div className="hero-icon-orb animate-orb-pulse flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8] transition-transform duration-300 group-hover:scale-110">
+                  <div className="hero-icon-orb animate-orb-pulse icon-spring flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]">
                     <Globe className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -426,7 +541,7 @@ export function HomeShowcase({
 
                 {/* Stat Module 2: Emblem / Controller */}
                 <div className="group flex min-w-0 items-center gap-3 md:px-4 lg:gap-3.5 lg:px-5">
-                  <div className="hero-icon-orb animate-orb-pulse flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8] transition-transform duration-300 group-hover:scale-110" style={{ animationDelay: '0.6s' }}>
+                  <div className="hero-icon-orb animate-orb-pulse icon-spring flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]" style={{ animationDelay: '0.6s' }}>
                     <Gamepad2 className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -447,7 +562,7 @@ export function HomeShowcase({
 
                 {/* Stat Module 3: Multi-Device / Stack */}
                 <div className="group flex min-w-0 items-center gap-3 md:pl-4 lg:gap-3.5 lg:pl-5">
-                  <div className="hero-icon-orb animate-orb-pulse flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8] transition-transform duration-300 group-hover:scale-110" style={{ animationDelay: '1.2s' }}>
+                  <div className="hero-icon-orb animate-orb-pulse icon-spring flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]" style={{ animationDelay: '1.2s' }}>
                     <Layers className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -473,7 +588,7 @@ export function HomeShowcase({
                 onClick={handleContinueFromHero}
                 aria-label="Continue to Game 01 and start showcase"
                 title="Continue to Showcase"
-                className="btn-kinetic animate-float-slow flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-[#C9B38C]/55 bg-[#0A0A0D]/60 text-[#A584C8] shadow-[0_0_20px_rgba(126,87,166,0.28)] hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_28px_rgba(126,87,166,0.58)] lg:self-center"
+                className="btn-kinetic btn-spring animate-float-slow flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-[#C9B38C]/55 bg-[#0A0A0D]/60 text-[#A584C8] shadow-[0_0_20px_rgba(126,87,166,0.28)] hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_28px_rgba(126,87,166,0.58)] lg:self-center"
               >
                 <ArrowRight className="h-4.5 w-4.5" />
               </button>
@@ -497,9 +612,9 @@ export function HomeShowcase({
           className="pointer-events-none absolute inset-x-0 -top-12 h-12 bg-gradient-to-t from-[#0A0A0D] to-transparent"
         />
 
-        {/* 1. Infinite Auto-Scrolling Marquee Ticker (Edge-to-Edge, pauses on hover) */}
+        {/* 1. Infinite Auto-Scrolling Marquee Ticker (Edge-to-Edge, pauses on hover, scroll-velocity boosted) */}
         <div className="marquee-viewport py-3.5 sm:py-4">
-          <div className="marquee-track">
+          <div ref={marqueeTrackRef} className="marquee-track">
             <div className="marquee-group">
               {MARQUEE_ITEMS.map((item, idx) => (
                 <span key={`m1-${item}`} className="inline-flex items-center whitespace-nowrap">
@@ -512,7 +627,7 @@ export function HomeShowcase({
                   </span>
                   <span
                     aria-hidden="true"
-                    className="mx-6 text-[11px] text-[#4DB6AC] sm:mx-8 sm:text-xs"
+                    className="animate-diamond-sync mx-6 text-[11px] text-[#4DB6AC] sm:mx-8 sm:text-xs"
                   >
                     ✦
                   </span>
@@ -529,7 +644,7 @@ export function HomeShowcase({
                   >
                     {item}
                   </span>
-                  <span className="mx-6 text-[11px] text-[#4DB6AC] sm:mx-8 sm:text-xs">
+                  <span className="animate-diamond-sync mx-6 text-[11px] text-[#4DB6AC] sm:mx-8 sm:text-xs">
                     ✦
                   </span>
                 </span>
@@ -538,40 +653,62 @@ export function HomeShowcase({
           </div>
         </div>
 
-        {/* 2. Compact "Platform Highlights" Strip (4 minimal blocks, ultra-thin dividers) */}
-        <div className="w-full border-b border-white/[0.06]">
+        {/* 2. Compact "Platform Highlights" Strip (4 minimal blocks, staggered blur-to-sharp reveal + count-up) */}
+        <div ref={highlightsRef} className="w-full border-b border-white/[0.06]">
           <div className="mx-auto grid max-w-[1440px] grid-cols-2 lg:grid-cols-4">
-            {PLATFORM_HIGHLIGHTS.map((block, idx) => (
-              <div
-                key={block.label}
-                className={`transition-highlight-item flex flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-7 ${
-                  idx % 2 === 1 ? 'border-l border-white/[0.06]' : ''
-                } ${idx >= 2 ? 'border-t border-white/[0.06] lg:border-t-0 lg:border-l' : ''}`}
-              >
-                <span className="transition-highlight-value font-display tabular-nums text-xl font-semibold tracking-[0.08em] text-[#C9B38C] sm:text-2xl lg:text-[1.7rem]">
-                  {block.value}
-                </span>
-                <span className="transition-highlight-label font-mono mt-1.5 text-[10px] font-medium tracking-[0.18em] text-[#F5F2EB]/85 uppercase sm:text-[10.5px]">
-                  {block.label}
-                </span>
-              </div>
-            ))}
+            {PLATFORM_HIGHLIGHTS.map((block, idx) => {
+              const displayValue =
+                block.target === null
+                  ? block.value
+                  : `${String(highlightCounts[idx as 0 | 1]).padStart(block.pad, '0')}${block.suffix}`;
+              return (
+                <div
+                  key={block.label}
+                  style={{ transitionDelay: `${idx * 105}ms` }}
+                  className={`transition-highlight-item highlight-reveal flex flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-7 ${
+                    highlightsVisible ? 'is-visible' : ''
+                  } ${idx % 2 === 1 ? 'border-l border-white/[0.06]' : ''} ${
+                    idx >= 2 ? 'border-t border-white/[0.06] lg:border-t-0 lg:border-l' : ''
+                  }`}
+                >
+                  <span className="transition-highlight-value font-display tabular-nums text-xl font-semibold tracking-[0.08em] text-[#C9B38C] sm:text-2xl lg:text-[1.7rem]">
+                    {displayValue}
+                  </span>
+                  <span className="transition-highlight-label font-mono mt-1.5 text-[10px] font-medium tracking-[0.18em] text-[#F5F2EB]/85 uppercase sm:text-[10.5px]">
+                    {block.label}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* 3. Short Manifesto / Vibe Line (2 lines max) */}
-        <div className="mx-auto max-w-3xl px-6 py-7 text-center sm:py-8">
+        {/* 3. Short Manifesto / Vibe Line (Kinetic word-by-word masked bottom reveal) */}
+        <div
+          ref={manifestoRef}
+          className={`mx-auto max-w-3xl px-6 py-7 text-center sm:py-8 ${
+            manifestoVisible ? 'manifesto-visible' : ''
+          }`}
+        >
           <div
             aria-hidden="true"
             className="mx-auto mb-4 flex items-center justify-center gap-3"
           >
             <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#26A69A]/70 sm:w-14" />
-            <span className="text-[10px] text-[#4DB6AC]">✦</span>
+            <span className="animate-diamond-sync text-[10px] text-[#4DB6AC]">✦</span>
             <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#26A69A]/70 sm:w-14" />
           </div>
           <p className="text-balance text-sm font-light leading-relaxed tracking-[0.01em] text-[#F5F2EB]/85 sm:text-[15.5px]">
-            Built for instant adrenaline. Experience precision physics, hand-tracked controls,
-            and next-gen browser gaming—no downloads, no limits.
+            {MANIFESTO_WORDS.map((word, idx) => (
+              <span key={`${word}-${idx}`} className="manifesto-word-mask">
+                <span
+                  className="manifesto-word"
+                  style={{ transitionDelay: `${idx * 34}ms` }}
+                >
+                  {word}
+                </span>
+              </span>
+            ))}
           </p>
         </div>
 
