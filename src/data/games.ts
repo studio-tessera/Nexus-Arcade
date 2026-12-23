@@ -117,25 +117,25 @@ export const gamesData: GameEntry[] = [
     accent: 'bronze',
   },
   {
-    id: 'divyayudh',
-    title: 'Divyayudh',
-    genre: 'Action / Mythology',
-    filterGenres: ['Action'],
-    tags: ['Epic Combat', 'Boss Duels'],
+    id: 'air-hockey',
+    title: 'Air Hockey',
+    genre: 'Arcade / Sports',
+    filterGenres: ['Arcade', 'Sports'],
+    tags: ['PvP', '3 AI Tiers', 'Practice + Handcam'],
     description:
-      'Wield celestial astras and timed mandala parries against mythic guardians.',
+      'Precision table duels with local PvP, 3 AI tiers, practice mode, and handcam tracking.',
     longDescription:
-      'Command radiant geometric bows, protective mandala rings, and precision parry counters across shattered obsidian arenas. Built around measured hitstop impact, clear attack telegraphs, and escalating boss phases.',
-    coverImage: './src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
+      'Compete in local 2-player PvP matches, sharpen bank shots in Practice Mode, climb three calibrated AI difficulty tiers (Rookie, Pro, Apex), or activate real-time MediaPipe webcam hand tracking to play with natural hand motion.',
+    coverImage: './src/assets/images/cover_hockey_gold_1798001040272.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      './src/assets/images/divyayudh_preview_1.jpg',
+      './src/assets/images/air_hockey_preview_1.jpg',
       '',
     ],
     previewVideo: '',
-    gameUrl: '', // Paste Netlify / GitHub Pages URL here
-    status: 'coming-soon',
-    controls: 'WASD Move · Mouse Aim / Click Strike · Shift Dash · E Burst',
+    gameUrl: 'https://tamannaprakashh.github.io/Air-Hockey/',
+    status: 'live',
+    controls: 'Mouse / Touch Striker · WASD (P2) · Optional Handcam Mode',
     featured: true,
     accent: 'gold',
   },
@@ -156,9 +156,32 @@ export const gamesData: GameEntry[] = [
       '',
     ],
     previewVideo: '',
-    gameUrl: '', // Paste Netlify / GitHub Pages URL here
-    status: 'coming-soon',
+    gameUrl: 'https://ironmanriseofstark.netlify.app',
+    status: 'live',
     controls: 'WASD + Mouse Flight · Space Ascend · Shift Overdrive',
+    featured: true,
+    accent: 'gold',
+  },
+  {
+    id: 'divyayudh',
+    title: 'Divyayudh',
+    genre: 'Action / Mythology',
+    filterGenres: ['Action'],
+    tags: ['Epic Combat', 'Boss Duels'],
+    description:
+      'Wield celestial astras and timed mandala parries against mythic guardians.',
+    longDescription:
+      'Command radiant geometric bows, protective mandala rings, and precision parry counters across shattered obsidian arenas. Built around measured hitstop impact, clear attack telegraphs, and escalating boss phases.',
+    coverImage: './src/assets/images/cover_divyayudh_mythic_1797996614850.jpg',
+    // Replace these 2 slots with custom screenshots anytime
+    previewImages: [
+      './src/assets/images/divyayudh_preview_1.jpg',
+      '',
+    ],
+    previewVideo: '',
+    gameUrl: 'https://tamannaprakashh.github.io/Divyayudh/',
+    status: 'live',
+    controls: 'WASD Move · Mouse Aim / Click Strike · Shift Dash · E Burst',
     featured: true,
     accent: 'gold',
   },
@@ -179,34 +202,11 @@ export const gamesData: GameEntry[] = [
       '',
     ],
     previewVideo: '',
-    gameUrl: '', // Paste Netlify / GitHub Pages URL here
-    status: 'coming-soon',
+    gameUrl: 'https://thediaryofawimpykid.netlify.app',
+    status: 'live',
     controls: 'Click / Tap Choices · Space Advance · Keys 1–4',
     featured: false,
     accent: 'bronze',
-  },
-  {
-    id: 'air-hockey',
-    title: 'Air Hockey',
-    genre: 'Arcade / Sports',
-    filterGenres: ['Arcade', 'Sports'],
-    tags: ['PvP', '3 AI Tiers', 'Practice + Handcam'],
-    description:
-      'Precision table duels with local PvP, 3 AI tiers, practice mode, and handcam tracking.',
-    longDescription:
-      'Compete in local 2-player PvP matches, sharpen bank shots in Practice Mode, climb three calibrated AI difficulty tiers (Rookie, Pro, Apex), or activate real-time MediaPipe webcam hand tracking to play with natural hand motion.',
-    coverImage: './src/assets/images/cover_hockey_gold_1798001040272.jpg',
-    // Replace these 2 slots with custom screenshots anytime
-    previewImages: [
-      './src/assets/images/air_hockey_preview_1.jpg',
-      '',
-    ],
-    previewVideo: '',
-    gameUrl: '', // Paste Netlify / GitHub Pages URL here
-    status: 'coming-soon',
-    controls: 'Mouse / Touch Striker · WASD (P2) · Optional Handcam Mode',
-    featured: true,
-    accent: 'gold',
   },
 ];
 
