@@ -786,9 +786,9 @@
   will-change: transform;
 }
 
-/* Mobile-only scale & deck width adjustments (iPad >=768px and desktop remain 100% identical) */
+/* Title stretches from top bar down to character neck (mobile-tuned below 768px) */
 .hero-poster-scale {
-  transform: scaleY(1.42) scaleX(1.04);
+  transform: scaleY(1.92) scaleX(1.06);
 }
 
 .hero-deck-pos {
@@ -797,7 +797,7 @@
 
 @media (max-width: 767px) {
   .hero-poster-scale {
-    transform: scaleY(1.18) scaleX(1);
+    transform: scaleY(1.38) scaleX(1.03);
   }
 
   .hero-deck-pos {
@@ -814,23 +814,35 @@
   animation: transition-ready-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
 }
 
-/* Smooth continuous left-to-right wave pulse on individual NEXUS ARCADE letters */
+/* One-shot left-to-right scale wave on NEXUS ARCADE when the website opens */
 @keyframes hero-letter-wave {
   0% {
     transform: scale(1);
     filter: brightness(1);
   }
-  11% {
+  45% {
     transform: scale(1.22);
     filter: brightness(1.38);
   }
-  24%, 100% {
+  100% {
     transform: scale(1);
     filter: brightness(1);
   }
 }
 
-/* Faint metallic distressed gold texture for hero poster letters (no conflicting animation shorthand) */
+.hero-wave-letter {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, filter;
+  animation: hero-letter-wave 0.72s ease-in-out both;
+}
+
+/* Continuous periodic metallic gold shine sweeping across distressed poster letters */
+@keyframes hero-gold-sheen {
+  0%, 70% { background-position: 0% 0%, 0% 0%, -180% 0%, 0% 0%; }
+  92%, 100% { background-position: 0% 0%, 0% 0%, 260% 0%, 0% 0%; }
+}
+
 .hero-gold-sheen-layer {
   background-image:
     repeating-linear-gradient(
@@ -850,7 +862,7 @@
     linear-gradient(
       115deg,
       transparent 35%,
-      rgba(255, 248, 228, 0.28) 50%,
+      rgba(255, 248, 228, 0.42) 50%,
       transparent 65%
     ),
     linear-gradient(
@@ -859,16 +871,10 @@
       #e6d5b8 55%,
       #b89d72 100%
     );
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 220% 100%, 100% 100%;
   background-repeat: repeat, repeat, no-repeat, no-repeat;
   background-blend-mode: soft-light, multiply, screen, normal;
-}
-
-.hero-wave-letter {
-  display: inline-block;
-  transform-origin: center center;
-  will-change: transform, filter;
-  animation: hero-letter-wave 3.6s ease-in-out both infinite;
+  animation: hero-gold-sheen 7.5s cubic-bezier(0.22, 1, 0.36, 1) 2.4s infinite;
 }
 
 /* Platform Highlights staggered blur-to-sharp reveal */

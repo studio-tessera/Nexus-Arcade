@@ -349,10 +349,10 @@ export function HomeShowcase({
           className="ambient-gold-halo pointer-events-none absolute inset-0 z-[1]"
         />
 
-        {/* LAYER 2 (z-index: 2): Monumental tall edge-to-edge distressed NEXUS ARCADE at top: 18% */}
+        {/* LAYER 2 (z-index: 2): Monumental tall edge-to-edge distressed NEXUS ARCADE from top bar to character neck */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[11%] left-1/2 z-[2] w-[97%] -translate-x-1/2 text-center md:top-[18%]"
+          className="pointer-events-none absolute top-[70px] left-1/2 z-[2] w-[98%] -translate-x-1/2 text-center md:top-[74px]"
         >
           <div
             style={
@@ -376,25 +376,29 @@ export function HomeShowcase({
                     {'NEXUS'.split('').map((char, idx) => (
                       <span
                         key={`nexus-${idx}`}
-                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(3.3rem,15.5vw,5.4rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.2rem,19vw,7.5rem)] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
-                        style={{ animationDelay: `${1.05 + idx * 0.1}s` }}
+                        className="hero-wave-letter"
+                        style={{ animationDelay: `${1.05 + idx * 0.09}s` }}
                       >
-                        {char}
+                        <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(3.6rem,17vw,5.8rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.4rem,20vw,8rem)] lg:text-[clamp(7rem,16vw,18.5rem)]">
+                          {char}
+                        </span>
                       </span>
                     ))}
                   </span>
                   <span
-                    className="hidden shrink-0 lg:inline-block lg:w-[clamp(2.2rem,4.2vw,5.2rem)]"
+                    className="hidden shrink-0 lg:inline-block lg:w-[clamp(2.4rem,4.6vw,5.6rem)]"
                     aria-hidden="true"
                   />
                   <span className="inline-flex items-baseline leading-[0.8]">
                     {'ARCADE'.split('').map((char, idx) => (
                       <span
                         key={`arcade-${idx}`}
-                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(3.3rem,15.5vw,5.4rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.2rem,19vw,7.5rem)] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
-                        style={{ animationDelay: `${1.62 + idx * 0.1}s` }}
+                        className="hero-wave-letter"
+                        style={{ animationDelay: `${1.58 + idx * 0.09}s` }}
                       >
-                        {char}
+                        <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(3.6rem,17vw,5.8rem)] leading-[0.8] tracking-[0.015em] md:text-[clamp(4.4rem,20vw,8rem)] lg:text-[clamp(7rem,16vw,18.5rem)]">
+                          {char}
+                        </span>
                       </span>
                     ))}
                   </span>
