@@ -373,12 +373,28 @@ export function HomeShowcase({
                 }}
               >
                 <div className="select-none flex flex-col items-center justify-center gap-1 uppercase sm:gap-1.5 lg:flex-row lg:gap-0 lg:whitespace-nowrap">
-                  <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
-                    NEXUS
+                  <span className="inline-flex items-baseline leading-[0.8]">
+                    {'NEXUS'.split('').map((char, idx) => (
+                      <span
+                        key={`nexus-${idx}`}
+                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
+                        style={{ animationDelay: `${1.35 + idx * 0.11}s` }}
+                      >
+                        {char}
+                      </span>
+                    ))}
                   </span>
                   <span className="hidden lg:inline lg:w-[0.22em]" aria-hidden="true" />
-                  <span className="font-hero-poster hero-gold-sheen-layer inline-block text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
-                    ARCADE
+                  <span className="inline-flex items-baseline leading-[0.8]">
+                    {'ARCADE'.split('').map((char, idx) => (
+                      <span
+                        key={`arcade-${idx}`}
+                        className="font-hero-poster hero-gold-sheen-layer hero-wave-letter text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]"
+                        style={{ animationDelay: `${1.35 + (idx + 5) * 0.11}s` }}
+                      >
+                        {char}
+                      </span>
+                    ))}
                   </span>
                 </div>
               </div>
@@ -599,7 +615,7 @@ export function HomeShowcase({
           ================================================================== */}
       <section
         aria-label="Platform highlights"
-        className="transition-strip relative z-[5] w-full overflow-x-clip bg-[#0A0A0D]"
+        className="transition-strip animate-transition-ready relative z-[5] w-full overflow-x-clip bg-[#0A0A0D]"
       >
         {/* Seamless top ambient blend from hero bottom edge */}
         <div

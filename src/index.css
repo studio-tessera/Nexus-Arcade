@@ -536,15 +536,15 @@
 }
 
 .animate-hero-left {
-  animation: hero-enter-left 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  animation: hero-enter-left 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.62s both;
 }
 
 .animate-hero-right {
-  animation: hero-enter-right 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+  animation: hero-enter-right 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
 }
 
 .animate-hero-deck {
-  animation: hero-deck-rise 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+  animation: hero-deck-rise 0.76s cubic-bezier(0.16, 1, 0.3, 1) 0.82s both;
 }
 
 @keyframes card-shine {
@@ -742,28 +742,38 @@
   animation: hero-bg-fade 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes hero-title-in {
-  from {
-    transform: scale(1.05);
-    clip-path: inset(0 16% 0 16%);
+@keyframes hero-title-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -130%, 0);
   }
-  to {
-    transform: scale(1);
-    clip-path: inset(0 0% 0 0%);
+  76% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-hero-title-in {
-  animation: hero-title-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+  animation: hero-title-drop 0.86s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
 }
 
 @keyframes hero-char-rise {
-  from { transform: translate3d(0, 26px, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  0% {
+    transform: translate3d(0, 76px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .animate-hero-char-rise {
-  animation: hero-char-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-char-rise 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  will-change: transform;
 }
 
 @keyframes hero-char-float {
@@ -772,8 +782,36 @@
 }
 
 .animate-hero-char-float {
-  animation: hero-char-float 6.4s ease-in-out 0.9s infinite;
+  animation: hero-char-float 6.4s ease-in-out 1.0s infinite;
   will-change: transform;
+}
+
+@keyframes transition-ready-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.animate-transition-ready {
+  animation: transition-ready-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+}
+
+/* Smooth continuous left-to-right wave pulse on individual NEXUS ARCADE letters */
+@keyframes hero-letter-wave {
+  0%, 26%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  12% {
+    transform: scale(1.12);
+    filter: brightness(1.32);
+  }
+}
+
+.hero-wave-letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, filter;
+  animation: hero-letter-wave 3.8s ease-in-out infinite;
 }
 
 /* Faint periodic metallic sheen sweeping across hero poster title */
@@ -943,6 +981,8 @@
   .animate-hero-left,
   .animate-hero-right,
   .animate-hero-deck,
+  .animate-transition-ready,
+  .hero-wave-letter,
   .animate-arrow-nudge,
   .animate-timeline-node,
   .animate-diamond-sync,
