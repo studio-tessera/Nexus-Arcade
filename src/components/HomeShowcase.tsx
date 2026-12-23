@@ -64,7 +64,6 @@ export function HomeShowcase({
 }: HomeShowcaseProps) {
   const [activeChapter, setActiveChapter] = useState(0);
   const [slidesByGame, setSlidesByGame] = useState<Record<string, 0 | 1>>({});
-  const [hoverPaused, setHoverPaused] = useState(false);
   const [progressTick, setProgressTick] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [parallaxEnabled, setParallaxEnabled] = useState(false);
@@ -84,7 +83,7 @@ export function HomeShowcase({
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const isRunning = autoScroll && activeChapter > 0 && !hoverPaused && !prefersReduced;
+  const isRunning = autoScroll && activeChapter > 0;
   const totalChapters = games.length + 1;
 
   useEffect(() => {
@@ -301,11 +300,7 @@ export function HomeShowcase({
   const activeCharSrc = isLegacySentinel ? HERO_CONFIG.heroCharacterImage : rawCharSrc;
 
   return (
-    <div
-      className="relative w-full bg-[#0A0A0D]"
-      onMouseEnter={() => setHoverPaused(true)}
-      onMouseLeave={() => setHoverPaused(false)}
-    >
+    <div className="relative w-full bg-[#0A0A0D]">
       {/* ==================================================================
           CHAPTER 0: 3-LAYERED FLAGSHIP POSTER HERO (OBSIDIAN & GOLD)
           ================================================================== */}
@@ -740,7 +735,6 @@ export function HomeShowcase({
             className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0A0A0D]"
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0].clientX;
-              setHoverPaused(true);
             }}
             onTouchEnd={(e) => {
               if (touchStartX.current !== null) {
@@ -748,7 +742,6 @@ export function HomeShowcase({
                 if (Math.abs(delta) > 48) stepSlide(game.id, delta < 0 ? 1 : -1);
               }
               touchStartX.current = null;
-              setHoverPaused(false);
             }}
           >
             {/* Full-bleed Horizontal 2-Slide Canvas */}
@@ -770,9 +763,6 @@ export function HomeShowcase({
                 ))}
               </div>
             </div>
-
-            {/* Animated gold-to-purple light beam separating chapters */}
-            <div aria-hidden="true" className="gold-emerald-rule beam-divider pointer-events-none absolute top-0 right-0 left-0 z-10 h-[1.5px] opacity-85" />
 
             {/* Understated Editorial Typography inside Softly Faded Lower-Left Zone */}
             <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-6 pt-28 pb-14 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:pb-16">

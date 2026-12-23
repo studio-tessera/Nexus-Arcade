@@ -185,10 +185,6 @@ export default function App() {
 
   const handleHomeChapterChange = useCallback((chapter: number) => {
     setHomeChapter(chapter);
-    // Automatically pause if the user scrolls back up to the Hero (Chapter 0)
-    if (chapter === 0) {
-      setAutoScroll(false);
-    }
   }, []);
 
   const handleToggleFavorite = useCallback(
