@@ -23,7 +23,7 @@ export function ContinuePlayingStrip({
       aria-label="Recently Played"
       className="mx-auto w-full max-w-[1440px] px-5 pt-24 pb-2 sm:px-8"
     >
-      <div className="mb-4 flex items-center justify-between gap-4 border-b border-[#26A69A]/22 pb-3">
+      <div className="mb-4 flex items-center justify-between gap-4 border-b border-[#7E57A6]/22 pb-3">
         <h2 className="font-display text-sm font-semibold tracking-[0.2em] text-[#E6D5B8] uppercase">
           Recently Played
         </h2>
@@ -34,7 +34,7 @@ export function ContinuePlayingStrip({
             nexusAudio.playClick();
             onClearHistory();
           }}
-          className="font-mono cursor-pointer text-[10px] tracking-[0.2em] text-[#9C978E] uppercase transition-colors hover:text-[#4DB6AC]"
+          className="font-mono cursor-pointer text-[10px] tracking-[0.2em] text-[#9C978E] uppercase transition-colors hover:text-[#A584C8]"
         >
           Clear History
         </button>
@@ -46,7 +46,7 @@ export function ContinuePlayingStrip({
           return (
             <div
               key={game.id}
-              className="glass-obsidian-subtle group flex w-[280px] shrink-0 snap-start items-center gap-3.5 rounded-sm p-2.5 transition-all hover:border-[#26A69A]/70 hover:shadow-[0_0_18px_rgba(38,166,154,0.18)]"
+              className="glass-obsidian-subtle group flex w-[280px] shrink-0 snap-start items-center gap-3.5 rounded-sm p-2.5 transition-all hover:border-[#7E57A6]/70 hover:shadow-[0_0_18px_rgba(126,87,166,0.18)]"
             >
               <button
                 type="button"
@@ -69,7 +69,7 @@ export function ContinuePlayingStrip({
                     nexusAudio.playLaunch();
                     onPlayGame(game);
                   }}
-                  className="font-mono mt-1.5 inline-flex cursor-pointer items-center gap-1.5 text-[10px] tracking-[0.18em] text-[#4DB6AC] uppercase hover:text-[#F5F2EB]"
+                  className="font-mono mt-1.5 inline-flex cursor-pointer items-center gap-1.5 text-[10px] tracking-[0.18em] text-[#A584C8] uppercase hover:text-[#F5F2EB]"
                 >
                   <Play className="h-3 w-3 fill-current" />
                   {isPlayable ? 'Resume' : 'Preview'}

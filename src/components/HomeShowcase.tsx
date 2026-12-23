@@ -333,10 +333,10 @@ export function HomeShowcase({
                   nexusAudio.playLaunch();
                   onExploreLibrary();
                 }}
-                className="font-mono group inline-flex min-h-[44px] cursor-pointer items-center gap-3 border border-[#C9B38C]/65 bg-[#0A0A0D]/55 px-6 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md transition-all hover:border-[#26A69A] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_24px_rgba(38,166,154,0.42)]"
+                className="font-mono group inline-flex min-h-[44px] cursor-pointer items-center gap-3 border border-[#C9B38C]/65 bg-[#0A0A0D]/55 px-6 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md transition-all hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_24px_rgba(126,87,166,0.42)]"
               >
                 Explore Library
-                <ArrowRight className="h-3.5 w-3.5 text-[#4DB6AC] transition-colors group-hover:text-[#0A0A0D]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#A584C8] transition-colors group-hover:text-[#0A0A0D]" />
               </button>
             </div>
           </div>
@@ -362,8 +362,8 @@ export function HomeShowcase({
             {/* Subtle gold-to-emerald top edge highlight sheen */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-[#26A69A]/25 via-[#E6D5B8]/75 to-[#26A69A]/80"
-              style={{ boxShadow: '0 0 16px rgba(38, 166, 154, 0.35)' }}
+              className="pointer-events-none absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-[#7E57A6]/25 via-[#E6D5B8]/75 to-[#7E57A6]/80"
+              style={{ boxShadow: '0 0 16px rgba(126, 87, 166, 0.35)' }}
             />
 
             {/* Subtle beveled corner notch accents (champagne gold & emerald teal) */}
@@ -373,11 +373,11 @@ export function HomeShowcase({
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-0 h-3.5 w-3.5 rounded-tr-[14px] border-t border-r border-[#4DB6AC]/75"
+              className="pointer-events-none absolute top-0 right-0 h-3.5 w-3.5 rounded-tr-[14px] border-t border-r border-[#A584C8]/75"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 h-3.5 w-3.5 rounded-bl-[14px] border-b border-l border-[#4DB6AC]/55"
+              className="pointer-events-none absolute bottom-0 left-0 h-3.5 w-3.5 rounded-bl-[14px] border-b border-l border-[#A584C8]/55"
             />
             <span
               aria-hidden="true"
@@ -385,10 +385,10 @@ export function HomeShowcase({
             />
 
             <div className="flex flex-col items-stretch justify-between gap-4 lg:flex-row lg:flex-nowrap lg:items-center lg:gap-5">
-              <div className="grid min-w-0 flex-1 grid-cols-1 gap-3.5 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#26A69A]/25">
+              <div className="grid min-w-0 flex-1 grid-cols-1 gap-3.5 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#7E57A6]/25">
                 {/* Stat Module 1: Radar / Wireframe */}
                 <div className="flex min-w-0 items-center gap-3 md:pr-4 lg:gap-3.5 lg:pr-5">
-                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#4DB6AC]">
+                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]">
                     <Globe className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -396,7 +396,7 @@ export function HomeShowcase({
                       <span className="font-display tabular-nums text-[16px] font-semibold tracking-[0.06em] text-[#F5F2EB] xl:text-[19px]">
                         {String(games.length).padStart(2, '0')}
                       </span>
-                      <span className="text-[#26A69A]/70" aria-hidden="true">·</span>
+                      <span className="text-[#7E57A6]/70" aria-hidden="true">·</span>
                       <span className="font-mono truncate text-[9.5px] font-medium tracking-[0.14em] text-[#C9B38C] uppercase xl:text-[10px]">
                         Curated Titles
                       </span>
@@ -409,7 +409,7 @@ export function HomeShowcase({
 
                 {/* Stat Module 2: Emblem / Controller */}
                 <div className="flex min-w-0 items-center gap-3 md:px-4 lg:gap-3.5 lg:px-5">
-                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#4DB6AC]">
+                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]">
                     <Gamepad2 className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -417,7 +417,7 @@ export function HomeShowcase({
                       <span className="font-display text-[16px] font-semibold tracking-[0.06em] text-[#F5F2EB] xl:text-[19px]">
                         INSTANT
                       </span>
-                      <span className="text-[#26A69A]/70" aria-hidden="true">·</span>
+                      <span className="text-[#7E57A6]/70" aria-hidden="true">·</span>
                       <span className="font-mono truncate text-[9.5px] font-medium tracking-[0.14em] text-[#C9B38C] uppercase xl:text-[10px]">
                         Browser-Native
                       </span>
@@ -430,7 +430,7 @@ export function HomeShowcase({
 
                 {/* Stat Module 3: Multi-Device / Stack */}
                 <div className="flex min-w-0 items-center gap-3 md:pl-4 lg:gap-3.5 lg:pl-5">
-                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#4DB6AC]">
+                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]">
                     <Layers className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -438,7 +438,7 @@ export function HomeShowcase({
                       <span className="font-display text-[15px] font-semibold tracking-[0.05em] text-[#F5F2EB] xl:text-[18px]">
                         CROSS-DEVICE
                       </span>
-                      <span className="text-[#26A69A]/70" aria-hidden="true">·</span>
+                      <span className="text-[#7E57A6]/70" aria-hidden="true">·</span>
                       <span className="font-mono truncate text-[9.5px] font-medium tracking-[0.14em] text-[#C9B38C] uppercase xl:text-[10px]">
                         iPad &amp; Handcam
                       </span>
@@ -456,7 +456,7 @@ export function HomeShowcase({
                 onClick={handleContinueFromHero}
                 aria-label="Continue to Game 01 and start showcase"
                 title="Continue to Showcase"
-                className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-[#C9B38C]/55 bg-[#0A0A0D]/60 text-[#4DB6AC] shadow-[0_0_20px_rgba(38,166,154,0.22)] transition-all hover:border-[#26A69A] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_28px_rgba(38,166,154,0.52)] lg:self-center"
+                className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-[#C9B38C]/55 bg-[#0A0A0D]/60 text-[#A584C8] shadow-[0_0_20px_rgba(126,87,166,0.22)] transition-all hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_28px_rgba(126,87,166,0.52)] lg:self-center"
               >
                 <ArrowRight className="h-4.5 w-4.5" />
               </button>
@@ -528,18 +528,18 @@ export function HomeShowcase({
                   <span className="tabular-nums text-[#E6D5B8]">
                     {String(chapterNum).padStart(2, '0')} / {String(games.length).padStart(2, '0')}
                   </span>
-                  <span aria-hidden="true" className="text-[#26A69A]/70">
+                  <span aria-hidden="true" className="text-[#7E57A6]/70">
                     ·
                   </span>
                   <span className="badge-emerald-tag rounded-full px-2.5 py-0.5 text-[10px]">
                     {game.genre}
                   </span>
-                  <span aria-hidden="true" className="text-[#26A69A]/70">
+                  <span aria-hidden="true" className="text-[#7E57A6]/70">
                     ·
                   </span>
                   {isPlayable ? (
                     <span className="badge-emerald-live inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#26A69A] shadow-[0_0_10px_rgba(38,166,154,0.9)]" aria-hidden="true" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#7E57A6] shadow-[0_0_10px_rgba(126,87,166,0.9)]" aria-hidden="true" />
                       Live Now
                     </span>
                   ) : (
@@ -559,7 +559,7 @@ export function HomeShowcase({
                 <div className="font-mono flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] tracking-[0.18em] text-[#9C978E] uppercase">
                   {game.tags.map((tag, ti) => (
                     <span key={tag} className="inline-flex items-center gap-2.5">
-                      {ti > 0 && <span aria-hidden="true" className="text-[#26A69A]/70">·</span>}
+                      {ti > 0 && <span aria-hidden="true" className="text-[#7E57A6]/70">·</span>}
                       <span>{tag}</span>
                     </span>
                   ))}
@@ -576,8 +576,8 @@ export function HomeShowcase({
                     }}
                     className={`font-mono inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 px-7 text-[11px] font-medium tracking-[0.22em] whitespace-nowrap uppercase transition-all ${
                       isPlayable
-                        ? 'border border-[#C9B38C] bg-[#C9B38C] text-[#0A0A0D] hover:border-[#26A69A] hover:bg-[#E6D5B8] hover:shadow-[0_0_20px_rgba(38,166,154,0.36)]'
-                        : 'border border-[#C9B38C]/60 bg-[#0A0A0D]/55 text-[#E6D5B8] backdrop-blur-md hover:border-[#26A69A] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_20px_rgba(38,166,154,0.32)]'
+                        ? 'border border-[#C9B38C] bg-[#C9B38C] text-[#0A0A0D] hover:border-[#7E57A6] hover:bg-[#E6D5B8] hover:shadow-[0_0_20px_rgba(126,87,166,0.36)]'
+                        : 'border border-[#C9B38C]/60 bg-[#0A0A0D]/55 text-[#E6D5B8] backdrop-blur-md hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_20px_rgba(126,87,166,0.32)]'
                     }`}
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
@@ -591,10 +591,10 @@ export function HomeShowcase({
                       nexusAudio.playClick();
                       onInspectGame(game);
                     }}
-                    className="font-mono group inline-flex cursor-pointer items-center gap-2 border-b border-[#26A69A]/50 pb-1 text-[11px] tracking-[0.2em] text-[#C9B38C] uppercase transition-colors hover:border-[#4DB6AC] hover:text-[#F5F2EB]"
+                    className="font-mono group inline-flex cursor-pointer items-center gap-2 border-b border-[#7E57A6]/50 pb-1 text-[11px] tracking-[0.2em] text-[#C9B38C] uppercase transition-colors hover:border-[#A584C8] hover:text-[#F5F2EB]"
                   >
                     Preview Details
-                    <ArrowRight className="h-3.5 w-3.5 text-[#4DB6AC] transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#A584C8] transition-transform group-hover:translate-x-0.5" />
                   </button>
                 </div>
               </div>
@@ -612,20 +612,20 @@ export function HomeShowcase({
                         onClick={() => setSlide(game.id, slot)}
                         className={`font-mono inline-flex cursor-pointer items-center gap-1.5 text-[11px] tracking-[0.18em] transition-colors ${
                           activeSlide === slot
-                            ? 'text-[#4DB6AC]'
+                            ? 'text-[#A584C8]'
                             : 'text-[#9C978E]/60 hover:text-[#F5F2EB]'
                         }`}
                       >
                         {activeSlide === slot && (
                           <span
                             aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-[#26A69A] shadow-[0_0_10px_rgba(38,166,154,0.92)]"
+                            className="h-1.5 w-1.5 rounded-full bg-[#7E57A6] shadow-[0_0_10px_rgba(126,87,166,0.92)]"
                           />
                         )}
                         {slot + 1}
                       </button>
                     ))}
-                    <span aria-hidden="true" className="text-[#26A69A]/65">·</span>
+                    <span aria-hidden="true" className="text-[#7E57A6]/65">·</span>
                     <span className="font-mono tabular-nums text-[10px] tracking-[0.16em] text-[#9C978E]">
                       {activeSlide + 1}/2
                     </span>
@@ -636,7 +636,7 @@ export function HomeShowcase({
                       type="button"
                       onClick={() => stepSlide(game.id, -1)}
                       aria-label={`Previous image for ${game.title}`}
-                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/30 text-[#C9B38C] transition-all hover:border-[#26A69A] hover:text-[#4DB6AC] hover:shadow-[0_0_14px_rgba(38,166,154,0.42)]"
+                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/30 text-[#C9B38C] transition-all hover:border-[#7E57A6] hover:text-[#A584C8] hover:shadow-[0_0_14px_rgba(126,87,166,0.42)]"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                     </button>
@@ -644,7 +644,7 @@ export function HomeShowcase({
                       type="button"
                       onClick={() => stepSlide(game.id, 1)}
                       aria-label={`Next image for ${game.title}`}
-                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/30 text-[#C9B38C] transition-all hover:border-[#26A69A] hover:text-[#4DB6AC] hover:shadow-[0_0_14px_rgba(38,166,154,0.42)]"
+                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/30 text-[#C9B38C] transition-all hover:border-[#7E57A6] hover:text-[#A584C8] hover:shadow-[0_0_14px_rgba(126,87,166,0.42)]"
                     >
                       <ChevronRight className="h-3.5 w-3.5" />
                     </button>
@@ -665,12 +665,12 @@ export function HomeShowcase({
                         <span
                           key={`${game.id}-${slot}-${progressTick}`}
                           style={{ animationDuration: `${SLIDE_DURATION_MS}ms` }}
-                          className="animate-slide-progress block h-full w-full bg-gradient-to-r from-[#145E56] via-[#26A69A] to-[#4DB6AC] shadow-[0_0_8px_rgba(38,166,154,0.65)]"
+                          className="animate-slide-progress block h-full w-full bg-gradient-to-r from-[#3A2749] via-[#7E57A6] to-[#A584C8] shadow-[0_0_8px_rgba(126,87,166,0.65)]"
                         />
                       ) : activeSlide === slot ? (
-                        <span className="block h-full w-full bg-gradient-to-r from-[#26A69A] to-[#4DB6AC] shadow-[0_0_8px_rgba(38,166,154,0.55)]" />
+                        <span className="block h-full w-full bg-gradient-to-r from-[#7E57A6] to-[#A584C8] shadow-[0_0_8px_rgba(126,87,166,0.55)]" />
                       ) : activeSlide > slot ? (
-                        <span className="block h-full w-full bg-[#26A69A]/70" />
+                        <span className="block h-full w-full bg-[#7E57A6]/70" />
                       ) : null}
                     </button>
                   ))}

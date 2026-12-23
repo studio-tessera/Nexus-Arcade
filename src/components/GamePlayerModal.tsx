@@ -95,7 +95,7 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
             : `bg-[#0A0A0D] ${
                 theaterMode
                   ? 'border-0'
-                  : 'sm:border sm:border-[#26A69A]/35 sm:shadow-[0_0_28px_rgba(38,166,154,0.14)]'
+                  : 'sm:border sm:border-[#7E57A6]/35 sm:shadow-[0_0_28px_rgba(126,87,166,0.14)]'
               }`
         }`}
       >
@@ -105,16 +105,16 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
             type="button"
             onClick={() => void exitFullscreen()}
             aria-label="Exit full screen"
-            className="font-mono fixed top-[max(12px,env(safe-area-inset-top))] left-[max(12px,env(safe-area-inset-left))] z-30 flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#C9B38C]/45 bg-[#0A0A0D]/72 px-4 text-[10px] font-medium tracking-[0.18em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md transition-all hover:border-[#26A69A] hover:bg-[#0A0A0D]/90 hover:text-[#4DB6AC]"
+            className="font-mono fixed top-[max(12px,env(safe-area-inset-top))] left-[max(12px,env(safe-area-inset-left))] z-30 flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#C9B38C]/45 bg-[#0A0A0D]/72 px-4 text-[10px] font-medium tracking-[0.18em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md transition-all hover:border-[#7E57A6] hover:bg-[#0A0A0D]/90 hover:text-[#A584C8]"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-[#4DB6AC]" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#A584C8]" />
             Back
           </button>
         )}
 
         {!isFullscreen && (
           <div
-            className={`flex shrink-0 items-center justify-between gap-2 border-b border-[#26A69A]/22 bg-[#121216] px-3 sm:px-5 ${
+            className={`flex shrink-0 items-center justify-between gap-2 border-b border-[#7E57A6]/22 bg-[#121216] px-3 sm:px-5 ${
               theaterMode ? 'h-11' : 'h-14'
             }`}
           >
@@ -125,9 +125,9 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
                   nexusAudio.playClick();
                   onClose();
                 }}
-                className="font-mono flex min-h-[36px] shrink-0 cursor-pointer items-center gap-1.5 border border-[#C9B38C]/28 px-3 text-[10px] tracking-[0.18em] whitespace-nowrap text-[#F5F2EB] uppercase transition-colors hover:border-[#26A69A] hover:text-[#4DB6AC]"
+                className="font-mono flex min-h-[36px] shrink-0 cursor-pointer items-center gap-1.5 border border-[#C9B38C]/28 px-3 text-[10px] tracking-[0.18em] whitespace-nowrap text-[#F5F2EB] uppercase transition-colors hover:border-[#7E57A6] hover:text-[#A584C8]"
               >
-                <ArrowLeft className="h-3.5 w-3.5 text-[#4DB6AC]" />
+                <ArrowLeft className="h-3.5 w-3.5 text-[#A584C8]" />
                 <span className="hidden sm:inline">Back</span>
               </button>
               <h2 className="font-display truncate text-xs font-semibold tracking-[0.1em] text-[#F5F2EB] uppercase sm:text-sm">
@@ -140,7 +140,7 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
                 href={game.gameUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono flex min-h-[36px] items-center gap-1.5 border border-[#C9B38C]/22 px-3 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase transition-colors hover:border-[#26A69A]/70 hover:text-[#4DB6AC]"
+                className="font-mono flex min-h-[36px] items-center gap-1.5 border border-[#C9B38C]/22 px-3 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase transition-colors hover:border-[#7E57A6]/70 hover:text-[#A584C8]"
                 title="Open in new tab"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -155,8 +155,8 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
                 }}
                 className={`font-mono hidden min-h-[36px] cursor-pointer items-center gap-1.5 border px-3 text-[10px] tracking-[0.16em] uppercase transition-colors sm:flex ${
                   theaterMode
-                    ? 'border-[#26A69A]/75 bg-[#145E56]/30 text-[#4DB6AC]'
-                    : 'border-[#C9B38C]/22 text-[#9C978E] hover:border-[#26A69A]/70 hover:text-[#F5F2EB]'
+                    ? 'border-[#7E57A6]/75 bg-[#3A2749]/30 text-[#A584C8]'
+                    : 'border-[#C9B38C]/22 text-[#9C978E] hover:border-[#7E57A6]/70 hover:text-[#F5F2EB]'
                 }`}
                 title="Theater Mode"
               >
@@ -172,7 +172,7 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
                   setReloadNonce((n) => n + 1);
                 }}
                 aria-label="Reload game"
-                className="font-mono flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-[#C9B38C]/22 px-3 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase transition-colors hover:border-[#26A69A]/70 hover:text-[#4DB6AC]"
+                className="font-mono flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-[#C9B38C]/22 px-3 text-[10px] tracking-[0.16em] text-[#9C978E] uppercase transition-colors hover:border-[#7E57A6]/70 hover:text-[#A584C8]"
               >
                 <RotateCw className="h-3.5 w-3.5" />
                 <span className="hidden lg:inline">Reload</span>
@@ -182,7 +182,7 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
                 type="button"
                 onClick={() => void handleEnterFullscreen()}
                 aria-label="Enter full screen"
-                className="font-mono flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-[#C9B38C] bg-[#C9B38C] px-3.5 text-[10px] font-medium tracking-[0.18em] text-[#0A0A0D] uppercase transition-all hover:border-[#26A69A] hover:bg-[#E6D5B8] hover:shadow-[0_0_16px_rgba(38,166,154,0.32)]"
+                className="font-mono flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-[#C9B38C] bg-[#C9B38C] px-3.5 text-[10px] font-medium tracking-[0.18em] text-[#0A0A0D] uppercase transition-all hover:border-[#7E57A6] hover:bg-[#E6D5B8] hover:shadow-[0_0_16px_rgba(126,87,166,0.32)]"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">Fullscreen</span>
@@ -194,7 +194,7 @@ export function GamePlayerModal({ game, onReportIssue, onClose }: GamePlayerModa
         <div className="relative flex-1 overflow-hidden bg-black">
           {iframeLoading && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-[#0A0A0D] px-6 text-center">
-              <div className="animate-nexus-spin h-12 w-12 rounded-full border border-[#C9B38C]/20 border-t-[#26A69A]" />
+              <div className="animate-nexus-spin h-12 w-12 rounded-full border border-[#C9B38C]/20 border-t-[#7E57A6]" />
               <div>
                 <p className="font-display text-sm font-semibold tracking-[0.2em] text-[#F5F2EB] uppercase">
                   Loading {game.title}

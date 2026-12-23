@@ -54,7 +54,7 @@ export function Navbar({
       {/* Hairline champagne-gold to emerald scroll progress bar */}
       <div aria-hidden="true" className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[1.5px]">
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#8C7248] via-[#C9B38C] to-[#26A69A]"
+          className="h-full origin-left bg-gradient-to-r from-[#8C7248] via-[#C9B38C] to-[#7E57A6]"
           style={{ transform: `scaleX(${scrollPct / 100})` }}
         />
       </div>
@@ -91,8 +91,8 @@ export function Navbar({
                 {item.label}
                 {active && (
                   <span
-                    className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#26A69A] to-transparent"
-                    style={{ boxShadow: '0 0 10px rgba(38, 166, 154, 0.65)' }}
+                    className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#7E57A6] to-transparent"
+                    style={{ boxShadow: '0 0 10px rgba(126, 87, 166, 0.65)' }}
                   />
                 )}
               </button>
@@ -109,8 +109,8 @@ export function Navbar({
             title={muted ? 'Sound off' : 'Sound on'}
             className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors ${
               muted
-                ? 'border-[#C9B38C]/20 text-[#9C978E] hover:border-[#26A69A]/70 hover:text-[#4DB6AC]'
-                : 'border-[#C9B38C]/55 bg-[#145E56]/25 text-[#4DB6AC]'
+                ? 'border-[#C9B38C]/20 text-[#9C978E] hover:border-[#7E57A6]/70 hover:text-[#A584C8]'
+                : 'border-[#C9B38C]/55 bg-[#3A2749]/25 text-[#A584C8]'
             }`}
           >
             {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
@@ -126,8 +126,8 @@ export function Navbar({
             title="Admin Panel"
             className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors ${
               adminUnlocked
-                ? 'border-[#26A69A]/75 bg-[#145E56]/30 text-[#4DB6AC]'
-                : 'border-[#C9B38C]/20 text-[#9C978E] hover:border-[#26A69A]/70 hover:text-[#F5F2EB]'
+                ? 'border-[#7E57A6]/75 bg-[#3A2749]/30 text-[#A584C8]'
+                : 'border-[#C9B38C]/20 text-[#9C978E] hover:border-[#7E57A6]/70 hover:text-[#F5F2EB]'
             }`}
           >
             <Lock className="h-3.5 w-3.5" />
@@ -152,7 +152,7 @@ export function Navbar({
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[#26A69A]/25 bg-[#0A0A0D]/95 px-5 py-4 backdrop-blur-xl md:hidden"
+          className="border-t border-[#7E57A6]/25 bg-[#0A0A0D]/95 px-5 py-4 backdrop-blur-xl md:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
@@ -163,11 +163,11 @@ export function Navbar({
                   type="button"
                   onClick={() => handleNav(item.id)}
                   className={`font-mono flex min-h-[44px] w-full cursor-pointer items-center justify-between border-b border-[#C9B38C]/10 px-2 text-left text-xs tracking-[0.2em] uppercase last:border-b-0 ${
-                    active ? 'text-[#4DB6AC]' : 'text-[#9C978E] hover:text-[#F5F2EB]'
+                    active ? 'text-[#A584C8]' : 'text-[#9C978E] hover:text-[#F5F2EB]'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {active && <span className="h-1 w-4 rounded-full bg-[#26A69A] shadow-[0_0_8px_rgba(38,166,154,0.85)]" aria-hidden="true" />}
+                  {active && <span className="h-1 w-4 rounded-full bg-[#7E57A6] shadow-[0_0_8px_rgba(126,87,166,0.85)]" aria-hidden="true" />}
                 </button>
               );
             })}

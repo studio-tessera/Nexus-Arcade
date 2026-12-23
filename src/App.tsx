@@ -391,8 +391,8 @@ export default function App() {
             title={autoScroll ? 'Auto-scroll on' : 'Auto-scroll off'}
             className={`glass-obsidian font-mono flex h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[10px] font-medium tracking-[0.18em] uppercase transition-all ${
               autoScroll
-                ? 'border-[#26A69A]/85 text-[#4DB6AC] shadow-[0_0_18px_rgba(38,166,154,0.42)] hover:border-[#C9B38C]/75'
-                : 'border-[#C9B38C]/20 text-[#9C978E] hover:border-[#26A69A]/75 hover:text-[#F5F2EB]'
+                ? 'border-[#7E57A6]/85 text-[#A584C8] shadow-[0_0_18px_rgba(126,87,166,0.42)] hover:border-[#C9B38C]/75'
+                : 'border-[#C9B38C]/20 text-[#9C978E] hover:border-[#7E57A6]/75 hover:text-[#F5F2EB]'
             }`}
           >
             {autoScroll ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}

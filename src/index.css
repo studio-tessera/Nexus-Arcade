@@ -9,19 +9,19 @@
   --color-bronze: #8c7248;
   --color-ivory: #f5f2eb;
   --color-stone: #9c978e;
-  --color-emerald-accent: #26a69a;
-  --color-emerald-soft: #4db6ac;
-  --color-emerald-deep: #145e56;
+  --color-emerald-accent: #7E57A6;
+  --color-emerald-soft: #A584C8;
+  --color-emerald-deep: #3A2749;
   --font-display: "Cinzel", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --accent-emerald: #26a69a;
-  --accent-emerald-soft: #4db6ac;
-  --accent-emerald-deep: #145e56;
-  --accent-emerald-glow: rgba(38, 166, 154, 0.42);
+  --accent-emerald: #7E57A6;
+  --accent-emerald-soft: #A584C8;
+  --accent-emerald-deep: #3A2749;
+  --accent-emerald-glow: rgba(126, 87, 166, 0.50);
 }
 
 @layer base {
@@ -144,7 +144,7 @@
   border-radius: 14px;
   box-shadow:
     0 14px 40px rgba(0, 0, 0, 0.38),
-    0 0 28px rgba(38, 166, 154, 0.14),
+    0 0 32px rgba(126, 87, 166, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 }
@@ -152,31 +152,32 @@
 .hero-icon-orb {
   background: radial-gradient(
     circle at 42% 38%,
-    rgba(77, 182, 172, 0.44) 0%,
-    rgba(38, 166, 154, 0.36) 36%,
-    rgba(20, 94, 86, 0.62) 66%,
+    rgba(165, 132, 200, 0.44) 0%,
+    rgba(126, 87, 166, 0.36) 36%,
+    rgba(58, 39, 73, 0.62) 66%,
     rgba(10, 10, 13, 0.9) 100%
   );
   border: 1.5px solid rgba(201, 179, 140, 0.62);
   box-shadow:
     0 0 18px rgba(201, 179, 140, 0.24),
-    0 0 26px rgba(38, 166, 154, 0.32),
-    inset 0 0 12px rgba(77, 182, 172, 0.46),
+    0 0 28px rgba(126, 87, 166, 0.44),
+    inset 0 0 12px rgba(165, 132, 200, 0.46),
     inset 0 0 1px rgba(230, 213, 184, 0.52);
 }
 
 /* Crisp lighter emerald-teal live status pill */
 .badge-emerald-live {
-  background: rgba(20, 94, 86, 0.52);
-  border: 1px solid rgba(38, 166, 154, 0.85);
-  box-shadow: 0 0 16px rgba(38, 166, 154, 0.28);
+  background: rgba(58, 39, 73, 0.52);
+  border: 1px solid rgba(126, 87, 166, 0.85);
+  box-shadow: 0 0 18px rgba(126, 87, 166, 0.42), 0 0 6px rgba(165, 132, 200, 0.22);
   color: var(--accent-emerald-soft);
+  box-shadow: 0 0 12px rgba(126, 87, 166, 0.22);
 }
 
 /* Crisp lighter emerald-teal category & status tag */
 .badge-emerald-tag {
-  background: rgba(20, 94, 86, 0.28);
-  border: 1px solid rgba(38, 166, 154, 0.55);
+  background: rgba(58, 39, 73, 0.28);
+  border: 1px solid rgba(126, 87, 166, 0.55);
   color: var(--accent-emerald-soft);
 }
 
@@ -203,9 +204,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(38, 166, 154, 0.55) 26%,
+    rgba(126, 87, 166, 0.55) 26%,
     rgba(201, 179, 140, 0.55) 55%,
-    rgba(38, 166, 154, 0.5) 82%,
+    rgba(126, 87, 166, 0.5) 82%,
     transparent 100%
   );
 }
@@ -214,7 +215,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(38, 166, 154, 0.45) 50%,
+    rgba(126, 87, 166, 0.45) 50%,
     transparent 100%
   );
 }
