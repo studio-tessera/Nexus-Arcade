@@ -228,7 +228,6 @@ export function HomeShowcase({
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-[18%] left-1/2 z-[2] w-[97%] -translate-x-1/2 text-center"
-          style={{ willChange: 'transform', transform: 'translate3d(-50%, 0, 0)' }}
         >
           <div
             style={
@@ -236,24 +235,23 @@ export function HomeShowcase({
                 ? {
                     transform: `translate3d(${parallax.x * 8}px, ${parallax.y * 5}px, 0)`,
                     transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-                    willChange: 'transform',
                   }
-                : { transform: 'translate3d(0, 0, 0)' }
+                : undefined
             }
           >
             <div
               className="hero-poster-distress-mask inline-block w-full origin-top"
               style={{
-                transform: 'scaleY(1.42) scaleX(1.04) translateZ(0)',
+                transform: 'scaleY(1.42) scaleX(1.04)',
                 filter: 'drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78))',
               }}
             >
-              <div className="font-hero-poster select-none flex flex-col items-center justify-center gap-1 uppercase sm:gap-1.5 lg:flex-row lg:gap-0 lg:whitespace-nowrap">
-                <span className="text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
+              <div className="select-none flex flex-col items-center justify-center gap-1 uppercase sm:gap-1.5 lg:flex-row lg:gap-0 lg:whitespace-nowrap">
+                <span className="font-hero-poster inline-block text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
                   NEXUS
                 </span>
                 <span className="hidden lg:inline lg:w-[0.22em]" aria-hidden="true" />
-                <span className="text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
+                <span className="font-hero-poster inline-block text-[clamp(4.2rem,19vw,7.5rem)] leading-[0.8] tracking-[0.01em] lg:text-[clamp(6.5rem,15.2vw,17.5rem)]">
                   ARCADE
                 </span>
               </div>
