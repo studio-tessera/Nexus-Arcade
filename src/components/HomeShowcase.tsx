@@ -166,7 +166,8 @@ export function HomeShowcase({
     rawCharSrc === '/src/assets/images/hero_gold_sentinel_1798001038345.jpg' ||
     rawCharSrc === '/assets/aistudio/FC22A72F-9C97-4C2B-A47B-87B4B99BF20C_04da38a0.png' ||
     rawCharSrc === '/assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png' ||
-    rawCharSrc === './assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png';
+    rawCharSrc === './assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png' ||
+    rawCharSrc === './assets/aistudio/hero_character.webp';
   const activeCharSrc = isLegacySentinel ? HERO_CONFIG.heroCharacterImage : rawCharSrc;
 
   return (
@@ -332,19 +333,31 @@ export function HomeShowcase({
             }
           >
             {!heroCharFailed && activeCharSrc ? (
-              <img
-                src={activeCharSrc}
-                alt="NEXUS ARCADE cyber vanguard character"
-                loading="eager"
-                decoding="sync"
-                fetchPriority="high"
-                referrerPolicy="no-referrer"
-                onError={() => setHeroCharFailed(true)}
-                className="h-full w-auto max-w-none object-contain object-bottom"
-                style={{
-                  filter: 'drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65))',
-                }}
-              />
+              <>
+                {/* Soft backlit lavender-purple halo strictly behind the character's hair */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-[10%] left-1/2 -z-[1] h-[34%] w-[108%] -translate-x-1/2 rounded-full"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 52% 48% at 50% 50%, rgba(192, 132, 255, 0.52) 0%, rgba(147, 74, 245, 0.28) 42%, rgba(88, 28, 135, 0.08) 68%, transparent 82%)',
+                    filter: 'blur(18px)',
+                  }}
+                />
+                <img
+                  src={activeCharSrc}
+                  alt="NEXUS ARCADE cyber vanguard character"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroCharFailed(true)}
+                  className="relative h-full w-auto max-w-none object-contain object-bottom"
+                  style={{
+                    filter: 'drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65))',
+                  }}
+                />
+              </>
             ) : null}
           </div>
         </div>

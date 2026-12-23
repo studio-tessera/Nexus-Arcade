@@ -51,7 +51,7 @@ export interface GameEntry {
  */
 export const HERO_CONFIG = {
   heroBackdropImage: './src/assets/images/hero_obsidian_backdrop_1798001036539.jpg',
-  heroCharacterImage: './assets/aistudio/hero_character.webp',
+  heroCharacterImage: './assets/aistudio/hero_character_glow.webp',
 };
 
 /**
