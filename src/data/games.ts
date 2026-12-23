@@ -80,15 +80,15 @@ export const gamesData: GameEntry[] = [
       'Elevated stone sky-islands with tuned jump arcs and responsive touch controls.',
     longDescription:
       'Sprint, chain double-jumps, and traverse suspended skyward ruins engineered for instant browser play. Tuned with crisp frame timing, full desktop keyboard bindings, and an adaptive touch layout for phones and iPads.',
-    coverImage: './src/assets/images/cover_platformer_gold_1798001041116.jpg',
+    coverImage: './src/assets/images/super_mario_preview_1.jpg',
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
-      './src/assets/images/cover_platformer_gold_1798001041116.jpg',
-      '',
+      './src/assets/images/super_mario_preview_1.jpg',
+      './src/assets/images/super_mario_preview_2.jpg',
     ],
     previewVideo: '',
-    gameUrl: '', // Paste Netlify / GitHub Pages URL here
-    status: 'coming-soon',
+    gameUrl: 'https://kingdomsurvivortp.netlify.app/',
+    status: 'live',
     controls: 'Arrow Keys / WASD Move · Space Jump · Touch Pad',
     featured: true,
     accent: 'gold',
