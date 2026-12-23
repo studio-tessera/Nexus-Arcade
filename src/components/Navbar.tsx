@@ -65,7 +65,7 @@ export function Navbar({
           type="button"
           onClick={() => handleNav('home')}
           aria-label="NEXUS ARCADE home"
-          className="font-display shrink-0 cursor-pointer text-sm font-semibold tracking-[0.22em] whitespace-nowrap text-[#F5F2EB] transition-colors hover:text-[#E6D5B8] sm:text-base"
+          className="font-display shrink-0 cursor-pointer text-sm font-semibold tracking-[0.22em] whitespace-nowrap text-[#F5F2EB] transition-all duration-200 hover:scale-105 hover:text-[#E6D5B8] sm:text-base"
         >
           NEXUS <span className="text-[#C9B38C]">ARCADE</span>
         </button>
@@ -84,16 +84,18 @@ export function Navbar({
                 onMouseEnter={() => nexusAudio.playHover()}
                 onClick={() => handleNav(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`font-mono relative shrink-0 cursor-pointer py-1.5 text-[11.5px] font-bold tracking-[0.2em] whitespace-nowrap uppercase transition-colors ${
+                className={`font-mono group relative shrink-0 cursor-pointer py-1.5 text-[11.5px] font-bold tracking-[0.2em] whitespace-nowrap uppercase transition-all duration-200 hover:-translate-y-0.5 ${
                   active ? 'text-[#E6D5B8]' : 'text-[#C8C3B8] hover:text-[#F5F2EB]'
                 }`}
               >
                 {item.label}
-                {active && (
+                {active ? (
                   <span
                     className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#7E57A6] to-transparent"
-                    style={{ boxShadow: '0 0 10px rgba(126, 87, 166, 0.65)' }}
+                    style={{ boxShadow: '0 0 12px rgba(126, 87, 166, 0.85)' }}
                   />
+                ) : (
+                  <span className="absolute right-0 bottom-0 left-0 h-[1.5px] origin-center scale-x-0 bg-gradient-to-r from-transparent via-[#A584C8] to-transparent transition-transform duration-300 group-hover:scale-x-100" />
                 )}
               </button>
             );

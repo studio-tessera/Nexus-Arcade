@@ -130,7 +130,7 @@ export const gamesData: GameEntry[] = [
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
       './src/assets/images/air_hockey_preview_1.jpg',
-      '',
+      './src/assets/images/air_hockey_preview_2.jpg',
     ],
     previewVideo: '',
     gameUrl: 'https://tamannaprakashh.github.io/Air-Hockey/',
@@ -153,7 +153,7 @@ export const gamesData: GameEntry[] = [
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
       './src/assets/images/cover_exosuit_gold_1798001037462.jpg',
-      '',
+      './src/assets/images/ironman_preview_2.jpg',
     ],
     previewVideo: '',
     gameUrl: 'https://ironmanriseofstark.netlify.app',
@@ -176,7 +176,7 @@ export const gamesData: GameEntry[] = [
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
       './src/assets/images/divyayudh_preview_1.jpg',
-      '',
+      './src/assets/images/divyayudh_preview_2.jpg',
     ],
     previewVideo: '',
     gameUrl: 'https://tamannaprakashh.github.io/Divyayudh/',
@@ -199,7 +199,7 @@ export const gamesData: GameEntry[] = [
     // Replace these 2 slots with custom screenshots anytime
     previewImages: [
       './src/assets/images/cover_diary_story_1797996617017.jpg',
-      '',
+      './src/assets/images/diary_preview_2.jpg',
     ],
     previewVideo: '',
     gameUrl: 'https://thediaryofawimpykid.netlify.app',

@@ -246,27 +246,21 @@
   );
 }
 
-/* Full-screen chapter edge dissolve — clearer imagery, darker lower-left text zone */
+/* Full-screen chapter edge dissolve — crystal-clear artwork, subtle scrim ONLY behind lower-left text */
 .chapter-merge-overlay {
   background:
-    radial-gradient(ellipse 90% 84% at 62% 40%, rgba(10, 10, 13, 0) 0%, rgba(10, 10, 13, 0.22) 66%, rgba(10, 10, 13, 0.78) 100%),
-    linear-gradient(180deg, rgba(10, 10, 13, 0.78) 0%, rgba(10, 10, 13, 0.08) 16%, rgba(10, 10, 13, 0.04) 48%, rgba(10, 10, 13, 0.62) 78%, rgba(10, 10, 13, 0.96) 100%),
-    linear-gradient(90deg, rgba(10, 10, 13, 0.82) 0%, rgba(10, 10, 13, 0.42) 26%, rgba(10, 10, 13, 0.04) 54%, rgba(10, 10, 13, 0.28) 100%);
+    linear-gradient(180deg, rgba(10, 10, 13, 0.28) 0%, transparent 10%, transparent 66%, rgba(10, 10, 13, 0.62) 86%, rgba(10, 10, 13, 0.88) 100%),
+    linear-gradient(90deg, rgba(10, 10, 13, 0.56) 0%, rgba(10, 10, 13, 0.22) 24%, transparent 46%);
 }
 
-/* Card seamless dissolve into obsidian surface — brighter artwork, dark bottom for text */
+/* Card artwork — crystal clear with only a razor-thin bottom edge blend */
 .card-merge-overlay {
-  background:
-    radial-gradient(ellipse 96% 90% at 50% 38%, transparent 42%, rgba(10, 10, 13, 0.36) 100%),
-    linear-gradient(180deg, rgba(10, 10, 13, 0.22) 0%, transparent 22%, rgba(10, 10, 13, 0.14) 58%, rgba(10, 10, 13, 0.94) 100%),
-    linear-gradient(90deg, rgba(10, 10, 13, 0.18) 0%, transparent 16%, transparent 84%, rgba(10, 10, 13, 0.18) 100%);
+  background: linear-gradient(180deg, transparent 74%, rgba(10, 10, 13, 0.58) 100%);
 }
 
-/* Banner seamless dissolve inside Game Detail modal — clearer preview, dark lower text edge */
+/* Banner preview inside Game Detail modal — crystal clear with minimal bottom scrim behind title */
 .banner-merge-overlay {
-  background:
-    radial-gradient(ellipse 94% 88% at 50% 38%, transparent 38%, rgba(10, 10, 13, 0.42) 100%),
-    linear-gradient(180deg, rgba(10, 10, 13, 0.22) 0%, transparent 26%, rgba(10, 10, 13, 0.46) 74%, #0a0a0d 100%);
+  background: linear-gradient(180deg, transparent 68%, rgba(10, 10, 13, 0.62) 100%);
 }
 
 /* Warm antique-gold tone harmonization for legacy imagery */
@@ -343,6 +337,265 @@
   animation: cue-float 2.2s ease-in-out infinite;
 }
 
+/* ============================================================================
+ * NEXUS ARCADE KINETIC ANIMATION SYSTEM
+ * ============================================================================ */
+
+@keyframes hero-breathe {
+  0%, 100% { transform: scale(1.0); }
+  50% { transform: scale(1.045); }
+}
+
+.animate-hero-breathe {
+  animation: hero-breathe 16s ease-in-out infinite;
+}
+
+@keyframes orb-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(201, 179, 140, 0.24),
+      0 0 22px rgba(126, 87, 166, 0.36),
+      inset 0 0 10px rgba(165, 132, 200, 0.42),
+      inset 0 0 1px rgba(230, 213, 184, 0.52);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(201, 179, 140, 0.38),
+      0 0 36px rgba(126, 87, 166, 0.62),
+      inset 0 0 16px rgba(165, 132, 200, 0.65),
+      inset 0 0 1px rgba(245, 242, 235, 0.72);
+  }
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes border-beam {
+  0% { transform: translateX(-120%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(220%); opacity: 0; }
+}
+
+.beam-divider {
+  position: relative;
+  overflow: hidden;
+}
+
+.beam-divider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(165, 132, 200, 0.9) 42%,
+    rgba(245, 242, 235, 0.95) 55%,
+    rgba(201, 179, 140, 0.9) 70%,
+    transparent 100%
+  );
+  animation: border-beam 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes deck-sheen-sweep {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  10% { opacity: 1; }
+  38% { opacity: 0.7; }
+  45%, 100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+}
+
+.sheen-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-sweep::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 36%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(230, 213, 184, 0.16) 52%,
+    rgba(165, 132, 200, 0.10) 60%,
+    transparent 100%
+  );
+  animation: deck-sheen-sweep 7.5s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes btn-shimmer {
+  0% { transform: translateX(-130%) skewX(-22deg); }
+  100% { transform: translateX(230%) skewX(-22deg); }
+}
+
+.btn-kinetic {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.24s ease, background-color 0.24s ease, color 0.24s ease;
+}
+
+.btn-kinetic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+}
+
+.btn-kinetic:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-kinetic:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-kinetic:hover::after {
+  animation: btn-shimmer 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes float-levitate {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: float-levitate 5.4s ease-in-out infinite;
+}
+
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.42; }
+  33% { transform: translate3d(28px, -18px, 0) scale(1.12); opacity: 0.62; }
+  66% { transform: translate3d(-22px, 14px, 0) scale(0.94); opacity: 0.38; }
+}
+
+.animate-aurora-1 {
+  animation: aurora-drift 11s ease-in-out infinite;
+}
+
+.animate-aurora-2 {
+  animation: aurora-drift 14s ease-in-out infinite reverse;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.85; }
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+.live-dot-pulse {
+  position: relative;
+}
+
+.live-dot-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse-ring 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ken-burns-soft {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-soft 18s ease-in-out infinite;
+}
+
+@keyframes hero-enter-left {
+  from { opacity: 0; transform: translate3d(-32px, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-enter-right {
+  from { opacity: 0; transform: translate3d(32px, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-deck-rise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.animate-hero-left {
+  animation: hero-enter-left 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-hero-right {
+  animation: hero-enter-right 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.animate-hero-deck {
+  animation: hero-deck-rise 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+@keyframes card-shine {
+  from { transform: translateX(-140%) skewX(-20deg); }
+  to { transform: translateX(260%) skewX(-20deg); }
+}
+
+.card-shine-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 242, 235, 0.14) 50%,
+    rgba(165, 132, 200, 0.14) 65%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+}
+
+.card-shine-hover:hover::after {
+  animation: card-shine 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cta-arrow-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+.animate-arrow-nudge {
+  animation: cta-arrow-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes timeline-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(126, 87, 166, 0.55); transform: scale(1); }
+  50% { box-shadow: 0 0 18px rgba(165, 132, 200, 0.95), 0 0 28px rgba(126, 87, 166, 0.55); transform: scale(1.22); }
+}
+
+.animate-timeline-node {
+  animation: timeline-glow 2.6s ease-in-out infinite;
+}
+
 .text-balance {
   text-wrap: balance;
 }
@@ -382,7 +635,18 @@
   .animate-nexus-spin,
   .animate-cue-float,
   .animate-page-enter,
-  .animate-modal-enter {
+  .animate-modal-enter,
+  .animate-hero-breathe,
+  .animate-orb-pulse,
+  .animate-float-slow,
+  .animate-aurora-1,
+  .animate-aurora-2,
+  .animate-ken-burns,
+  .animate-hero-left,
+  .animate-hero-right,
+  .animate-hero-deck,
+  .animate-arrow-nudge,
+  .animate-timeline-node {
     animation: none !important;
   }
 }

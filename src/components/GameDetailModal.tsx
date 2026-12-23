@@ -132,10 +132,10 @@ export function GameDetailModal({
         className="glass-obsidian animate-modal-enter relative my-auto w-full max-w-3xl overflow-hidden rounded-sm border-[#7E57A6]/40 bg-[#0A0A0D] shadow-[0_24px_80px_rgba(0,0,0,0.75),0_0_32px_rgba(126,87,166,0.16)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Subtle gold-to-emerald top edge sheen */}
+        {/* Animated gold-to-purple top edge beam sheen */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[1.5px] bg-gradient-to-r from-[#7E57A6]/30 via-[#E6D5B8]/65 to-[#7E57A6]/85"
+          className="beam-divider pointer-events-none absolute inset-x-0 top-0 z-20 h-[1.5px] bg-gradient-to-r from-[#7E57A6]/30 via-[#E6D5B8]/65 to-[#7E57A6]/85"
         />
 
         <button
@@ -145,12 +145,12 @@ export function GameDetailModal({
             onClose();
           }}
           aria-label="Close game details"
-          className="absolute top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/75 text-[#F5F2EB] backdrop-blur-md transition-colors hover:border-[#7E57A6] hover:text-[#A584C8]"
+          className="absolute top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/75 text-[#F5F2EB] backdrop-blur-md transition-all duration-200 hover:scale-110 hover:border-[#7E57A6] hover:text-[#A584C8]"
         >
           <X className="h-4 w-4" />
         </button>
 
-        {/* Seamlessly Merged Full-Bleed Preview Banner */}
+        {/* Crystal-Clear Full-Bleed Preview Banner */}
         <div className="relative aspect-video w-full bg-[#0A0A0D]">
           {game.previewVideo ? (
             <video
@@ -174,7 +174,7 @@ export function GameDetailModal({
                 type="button"
                 onClick={() => stepSlide(-1)}
                 aria-label="Previous preview"
-                className="absolute top-1/2 left-4 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/65 text-[#E6D5B8] backdrop-blur-md transition-all hover:border-[#7E57A6] hover:text-[#A584C8] hover:shadow-[0_0_12px_rgba(126,87,166,0.38)]"
+                className="absolute top-1/2 left-4 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/65 text-[#E6D5B8] backdrop-blur-md transition-all hover:scale-110 hover:border-[#7E57A6] hover:text-[#A584C8] hover:shadow-[0_0_12px_rgba(126,87,166,0.38)]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -182,7 +182,7 @@ export function GameDetailModal({
                 type="button"
                 onClick={() => stepSlide(1)}
                 aria-label="Next preview"
-                className="absolute top-1/2 right-4 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/65 text-[#E6D5B8] backdrop-blur-md transition-all hover:border-[#7E57A6] hover:text-[#A584C8] hover:shadow-[0_0_12px_rgba(126,87,166,0.38)]"
+                className="absolute top-1/2 right-4 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#C9B38C]/35 bg-[#0A0A0D]/65 text-[#E6D5B8] backdrop-blur-md transition-all hover:scale-110 hover:border-[#7E57A6] hover:text-[#A584C8] hover:shadow-[0_0_12px_rgba(126,87,166,0.38)]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -199,7 +199,7 @@ export function GameDetailModal({
                 </span>
                 {isPlayable ? (
                   <span className="badge-emerald-live inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[9.5px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#7E57A6] shadow-[0_0_8px_rgba(126,87,166,0.9)]" aria-hidden="true" />
+                    <span className="live-dot-pulse h-1.5 w-1.5 rounded-full bg-[#7E57A6] shadow-[0_0_8px_rgba(126,87,166,0.9)]" aria-hidden="true" />
                     Live
                   </span>
                 ) : (

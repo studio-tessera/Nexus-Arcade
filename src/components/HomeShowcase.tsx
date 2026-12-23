@@ -11,6 +11,7 @@ import {
 import { HERO_CONFIG, type GameEntry } from '../data/games';
 import { nexusAudio } from '../utils/audio';
 import { GameArtwork } from './GameArtwork';
+import { ScrollReveal } from './ScrollReveal';
 
 interface HomeShowcaseProps {
   games: GameEntry[];
@@ -210,7 +211,7 @@ export function HomeShowcase({
               fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setBackdropFailed(true)}
-              className="h-full w-full object-cover opacity-95"
+              className="animate-hero-breathe h-full w-full object-cover opacity-95"
             />
           ) : (
             <div className="ambient-gold-halo h-full w-full bg-[#0A0A0D]" />
@@ -298,7 +299,7 @@ export function HomeShowcase({
         {/* Left & Right Framing Editorial Columns (z-index: 4) */}
         <div className="relative z-[4] mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-6 pt-28 pb-[310px] sm:px-10 md:pb-[210px] lg:flex-row lg:items-end lg:justify-between lg:pb-[132px]">
           {/* Left Framing Column */}
-          <div className="max-w-md space-y-3.5 lg:mb-6">
+          <div className="animate-hero-left max-w-md space-y-3.5 lg:mb-6">
             <h2
               className="hero-subhead-geo text-[#E6D5B8] uppercase"
               style={{
@@ -333,16 +334,16 @@ export function HomeShowcase({
                   nexusAudio.playLaunch();
                   onExploreLibrary();
                 }}
-                className="font-mono group inline-flex min-h-[44px] cursor-pointer items-center gap-3 border border-[#C9B38C]/65 bg-[#0A0A0D]/55 px-6 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md transition-all hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_24px_rgba(126,87,166,0.42)]"
+                className="font-mono btn-kinetic group inline-flex min-h-[44px] cursor-pointer items-center gap-3 border border-[#C9B38C]/65 bg-[#0A0A0D]/55 px-6 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-[#F5F2EB] uppercase backdrop-blur-md hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_24px_rgba(126,87,166,0.42)]"
               >
                 Explore Library
-                <ArrowRight className="h-3.5 w-3.5 text-[#A584C8] transition-colors group-hover:text-[#0A0A0D]" />
+                <ArrowRight className="animate-arrow-nudge h-3.5 w-3.5 text-[#A584C8] transition-colors group-hover:text-[#0A0A0D]" />
               </button>
             </div>
           </div>
 
           {/* Right Framing Column (no auto-scroll toggle on Hero) */}
-          <div className="mt-8 max-w-xs space-y-3 lg:mt-0 lg:mb-6 lg:text-right">
+          <div className="animate-hero-right mt-8 max-w-xs space-y-3 lg:mt-0 lg:mb-6 lg:text-right">
             <p className="font-display text-sm font-semibold tracking-[0.22em] text-[#E6D5B8] uppercase sm:text-base">
               Play Beyond Limits
             </p>
@@ -355,18 +356,18 @@ export function HomeShowcase({
 
         {/* Bottom Floating True Frosted-Glass Control Deck (z-index: 4) */}
         <div
-          className="absolute bottom-[18px] left-1/2 z-[4] max-w-[1440px] -translate-x-1/2"
+          className="animate-hero-deck absolute bottom-[18px] left-1/2 z-[4] max-w-[1440px] -translate-x-1/2"
           style={{ width: 'calc(100% - 48px)' }}
         >
-          <div className="hero-glass-deck relative overflow-hidden px-5 py-3.5 sm:px-7 sm:py-4">
-            {/* Subtle gold-to-emerald top edge highlight sheen */}
+          <div className="hero-glass-deck sheen-sweep relative overflow-hidden px-5 py-3.5 sm:px-7 sm:py-4">
+            {/* Animated gold-to-purple top edge beam highlight */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-[#7E57A6]/25 via-[#E6D5B8]/75 to-[#7E57A6]/80"
+              className="beam-divider pointer-events-none absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-[#7E57A6]/25 via-[#E6D5B8]/75 to-[#7E57A6]/80"
               style={{ boxShadow: '0 0 16px rgba(126, 87, 166, 0.35)' }}
             />
 
-            {/* Subtle beveled corner notch accents (champagne gold & emerald teal) */}
+            {/* Subtle beveled corner notch accents (champagne gold & hair purple) */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute top-0 left-0 h-3.5 w-3.5 rounded-tl-[14px] border-t border-l border-[#E6D5B8]/60"
@@ -384,11 +385,11 @@ export function HomeShowcase({
               className="pointer-events-none absolute right-0 bottom-0 h-3.5 w-3.5 rounded-br-[14px] border-r border-b border-[#E6D5B8]/55"
             />
 
-            <div className="flex flex-col items-stretch justify-between gap-4 lg:flex-row lg:flex-nowrap lg:items-center lg:gap-5">
+            <div className="relative z-10 flex flex-col items-stretch justify-between gap-4 lg:flex-row lg:flex-nowrap lg:items-center lg:gap-5">
               <div className="grid min-w-0 flex-1 grid-cols-1 gap-3.5 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#7E57A6]/25">
                 {/* Stat Module 1: Radar / Wireframe */}
-                <div className="flex min-w-0 items-center gap-3 md:pr-4 lg:gap-3.5 lg:pr-5">
-                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]">
+                <div className="group flex min-w-0 items-center gap-3 md:pr-4 lg:gap-3.5 lg:pr-5">
+                  <div className="hero-icon-orb animate-orb-pulse flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8] transition-transform duration-300 group-hover:scale-110">
                     <Globe className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -408,8 +409,8 @@ export function HomeShowcase({
                 </div>
 
                 {/* Stat Module 2: Emblem / Controller */}
-                <div className="flex min-w-0 items-center gap-3 md:px-4 lg:gap-3.5 lg:px-5">
-                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]">
+                <div className="group flex min-w-0 items-center gap-3 md:px-4 lg:gap-3.5 lg:px-5">
+                  <div className="hero-icon-orb animate-orb-pulse flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8] transition-transform duration-300 group-hover:scale-110" style={{ animationDelay: '0.6s' }}>
                     <Gamepad2 className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -429,8 +430,8 @@ export function HomeShowcase({
                 </div>
 
                 {/* Stat Module 3: Multi-Device / Stack */}
-                <div className="flex min-w-0 items-center gap-3 md:pl-4 lg:gap-3.5 lg:pl-5">
-                  <div className="hero-icon-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8]">
+                <div className="group flex min-w-0 items-center gap-3 md:pl-4 lg:gap-3.5 lg:pl-5">
+                  <div className="hero-icon-orb animate-orb-pulse flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A584C8] transition-transform duration-300 group-hover:scale-110" style={{ animationDelay: '1.2s' }}>
                     <Layers className="h-5 w-5" strokeWidth={1.65} />
                   </div>
                   <div className="min-w-0">
@@ -456,7 +457,7 @@ export function HomeShowcase({
                 onClick={handleContinueFromHero}
                 aria-label="Continue to Game 01 and start showcase"
                 title="Continue to Showcase"
-                className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-[#C9B38C]/55 bg-[#0A0A0D]/60 text-[#A584C8] shadow-[0_0_20px_rgba(126,87,166,0.22)] transition-all hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_28px_rgba(126,87,166,0.52)] lg:self-center"
+                className="btn-kinetic animate-float-slow flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-[#C9B38C]/55 bg-[#0A0A0D]/60 text-[#A584C8] shadow-[0_0_20px_rgba(126,87,166,0.28)] hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_28px_rgba(126,87,166,0.58)] lg:self-center"
               >
                 <ArrowRight className="h-4.5 w-4.5" />
               </button>
@@ -517,12 +518,12 @@ export function HomeShowcase({
               </div>
             </div>
 
-            {/* Subtle gold-to-emerald hairline separating chapters organically */}
-            <div aria-hidden="true" className="gold-emerald-rule pointer-events-none absolute top-0 right-0 left-0 z-10 h-[1px] opacity-60" />
+            {/* Animated gold-to-purple light beam separating chapters */}
+            <div aria-hidden="true" className="gold-emerald-rule beam-divider pointer-events-none absolute top-0 right-0 left-0 z-10 h-[1.5px] opacity-85" />
 
             {/* Understated Editorial Typography inside Softly Faded Lower-Left Zone */}
             <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-6 pt-28 pb-14 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:pb-16">
-              <div className="max-w-2xl space-y-4">
+              <ScrollReveal variant="left" className="max-w-2xl space-y-4">
                 {/* Unboxed metadata line */}
                 <div className="font-mono flex flex-wrap items-center gap-3 text-[11px] tracking-[0.22em] uppercase">
                   <span className="tabular-nums text-[#E6D5B8]">
@@ -539,7 +540,7 @@ export function HomeShowcase({
                   </span>
                   {isPlayable ? (
                     <span className="badge-emerald-live inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#7E57A6] shadow-[0_0_10px_rgba(126,87,166,0.9)]" aria-hidden="true" />
+                      <span className="live-dot-pulse h-1.5 w-1.5 rounded-full bg-[#7E57A6] shadow-[0_0_10px_rgba(126,87,166,0.9)]" aria-hidden="true" />
                       Live Now
                     </span>
                   ) : (
@@ -547,16 +548,16 @@ export function HomeShowcase({
                   )}
                 </div>
 
-                <h2 className="font-display text-balance text-3xl font-semibold tracking-[0.06em] text-[#F5F2EB] sm:text-5xl lg:text-6xl">
+                <h2 className="font-display text-balance text-3xl font-semibold tracking-[0.06em] text-[#F5F2EB] drop-shadow-[0_6px_22px_rgba(0,0,0,0.85)] sm:text-5xl lg:text-6xl">
                   {game.title}
                 </h2>
 
-                <p className="max-w-xl text-sm font-light leading-relaxed text-[#E6D5B8]/82 sm:text-base">
+                <p className="max-w-xl text-sm font-light leading-relaxed text-[#E6D5B8]/88 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)] sm:text-base">
                   {game.description}
                 </p>
 
                 {/* Unboxed control tags separated by middots */}
-                <div className="font-mono flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] tracking-[0.18em] text-[#9C978E] uppercase">
+                <div className="font-mono flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] tracking-[0.18em] text-[#E6D5B8]/75 uppercase">
                   {game.tags.map((tag, ti) => (
                     <span key={tag} className="inline-flex items-center gap-2.5">
                       {ti > 0 && <span aria-hidden="true" className="text-[#7E57A6]/70">·</span>}
@@ -574,10 +575,10 @@ export function HomeShowcase({
                       nexusAudio.playLaunch();
                       onPlayGame(game);
                     }}
-                    className={`font-mono inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 px-7 text-[11px] font-medium tracking-[0.22em] whitespace-nowrap uppercase transition-all ${
+                    className={`font-mono btn-kinetic inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 px-7 text-[11px] font-medium tracking-[0.22em] whitespace-nowrap uppercase ${
                       isPlayable
-                        ? 'border border-[#C9B38C] bg-[#C9B38C] text-[#0A0A0D] hover:border-[#7E57A6] hover:bg-[#E6D5B8] hover:shadow-[0_0_20px_rgba(126,87,166,0.36)]'
-                        : 'border border-[#C9B38C]/60 bg-[#0A0A0D]/55 text-[#E6D5B8] backdrop-blur-md hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_20px_rgba(126,87,166,0.32)]'
+                        ? 'border border-[#C9B38C] bg-[#C9B38C] text-[#0A0A0D] hover:border-[#7E57A6] hover:bg-[#E6D5B8] hover:shadow-[0_0_24px_rgba(126,87,166,0.46)]'
+                        : 'border border-[#C9B38C]/60 bg-[#0A0A0D]/55 text-[#E6D5B8] backdrop-blur-md hover:border-[#7E57A6] hover:bg-[#C9B38C] hover:text-[#0A0A0D] hover:shadow-[0_0_22px_rgba(126,87,166,0.38)]'
                     }`}
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
@@ -594,13 +595,13 @@ export function HomeShowcase({
                     className="font-mono group inline-flex cursor-pointer items-center gap-2 border-b border-[#7E57A6]/50 pb-1 text-[11px] tracking-[0.2em] text-[#C9B38C] uppercase transition-colors hover:border-[#A584C8] hover:text-[#F5F2EB]"
                   >
                     Preview Details
-                    <ArrowRight className="h-3.5 w-3.5 text-[#A584C8] transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="animate-arrow-nudge h-3.5 w-3.5 text-[#A584C8] transition-transform group-hover:translate-x-1" />
                   </button>
                 </div>
-              </div>
+              </ScrollReveal>
 
-              {/* Minimal Horizontal Slide Indicator (1 · 2  |  1/2) + Emerald Progress Hairline */}
-              <div className="flex w-full max-w-[260px] flex-col gap-3">
+              {/* Minimal Horizontal Slide Indicator (1 · 2  |  1/2) + Purple Progress Hairline */}
+              <ScrollReveal variant="right" delayMs={120} className="flex w-full max-w-[260px] flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3" role="tablist" aria-label={`${game.title} slides`}>
                     {([0, 1] as const).map((slot) => (
@@ -675,7 +676,7 @@ export function HomeShowcase({
                     </button>
                   ))}
                 </div>
-              </div>
+              </ScrollReveal>
             </div>
           </section>
         );
