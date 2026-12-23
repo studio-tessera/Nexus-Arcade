@@ -26,6 +26,22 @@ interface HomeShowcaseProps {
 
 const SLIDE_DURATION_MS = 4000;
 
+const MARQUEE_ITEMS = [
+  'INSTANT BROWSER PLAY',
+  '06 PLAYABLE TITLES',
+  'ZERO DOWNLOADS',
+  'HANDCAM & TOUCH READY',
+  '60 FPS ENGINE',
+  'SOLO AI & LOCAL PVP',
+] as const;
+
+const PLATFORM_HIGHLIGHTS = [
+  { value: '06', label: 'CURATED ARCADE GAMES' },
+  { value: '60 FPS', label: 'HTML5 ENGINE' },
+  { value: 'MULTI-INPUT', label: 'KEYBOARD, TOUCH & HANDCAM' },
+  { value: '0 INSTALLS', label: 'PLAY DIRECTLY IN BROWSER' },
+] as const;
+
 /**
  * NEXUS ARCADE Obsidian, Gold & Deep Emerald Homepage:
  * - Chapter 0: Calm 3-Layer Depth Hero Poster (no auto-scroll on load).
@@ -464,6 +480,106 @@ export function HomeShowcase({
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ==================================================================
+          TRANSITION STRIP: MARQUEE TICKER, PLATFORM HIGHLIGHTS & MANIFESTO
+          (Strictly below Hero; excluded from chapterRefs so Hero & auto-scroll
+           behavior remain untouched.)
+          ================================================================== */}
+      <section
+        aria-label="Platform highlights"
+        className="transition-strip relative z-[5] w-full overflow-x-clip bg-[#0A0A0D]"
+      >
+        {/* Seamless top ambient blend from hero bottom edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-12 h-12 bg-gradient-to-t from-[#0A0A0D] to-transparent"
+        />
+
+        {/* 1. Infinite Auto-Scrolling Marquee Ticker (Edge-to-Edge, pauses on hover) */}
+        <div className="marquee-viewport py-3.5 sm:py-4">
+          <div className="marquee-track">
+            <div className="marquee-group">
+              {MARQUEE_ITEMS.map((item, idx) => (
+                <span key={`m1-${item}`} className="inline-flex items-center whitespace-nowrap">
+                  <span
+                    className={`font-mono text-[11px] font-medium tracking-[0.26em] uppercase sm:text-xs ${
+                      idx % 2 === 0 ? 'text-[#C9B38C]' : 'text-[#B89B6A]'
+                    }`}
+                  >
+                    {item}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="mx-6 text-[11px] text-[#4DB6AC] sm:mx-8 sm:text-xs"
+                  >
+                    ✦
+                  </span>
+                </span>
+              ))}
+            </div>
+            <div className="marquee-group" aria-hidden="true">
+              {MARQUEE_ITEMS.map((item, idx) => (
+                <span key={`m2-${item}`} className="inline-flex items-center whitespace-nowrap">
+                  <span
+                    className={`font-mono text-[11px] font-medium tracking-[0.26em] uppercase sm:text-xs ${
+                      idx % 2 === 0 ? 'text-[#C9B38C]' : 'text-[#B89B6A]'
+                    }`}
+                  >
+                    {item}
+                  </span>
+                  <span className="mx-6 text-[11px] text-[#4DB6AC] sm:mx-8 sm:text-xs">
+                    ✦
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Compact "Platform Highlights" Strip (4 minimal blocks, ultra-thin dividers) */}
+        <div className="w-full border-b border-white/[0.06]">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-2 lg:grid-cols-4">
+            {PLATFORM_HIGHLIGHTS.map((block, idx) => (
+              <div
+                key={block.label}
+                className={`transition-highlight-item flex flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-7 ${
+                  idx % 2 === 1 ? 'border-l border-white/[0.06]' : ''
+                } ${idx >= 2 ? 'border-t border-white/[0.06] lg:border-t-0 lg:border-l' : ''}`}
+              >
+                <span className="transition-highlight-value font-display tabular-nums text-xl font-semibold tracking-[0.08em] text-[#C9B38C] sm:text-2xl lg:text-[1.7rem]">
+                  {block.value}
+                </span>
+                <span className="transition-highlight-label font-mono mt-1.5 text-[10px] font-medium tracking-[0.18em] text-[#F5F2EB]/85 uppercase sm:text-[10.5px]">
+                  {block.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Short Manifesto / Vibe Line (2 lines max) */}
+        <div className="mx-auto max-w-3xl px-6 py-7 text-center sm:py-8">
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-4 flex items-center justify-center gap-3"
+          >
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#26A69A]/70 sm:w-14" />
+            <span className="text-[10px] text-[#4DB6AC]">✦</span>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#26A69A]/70 sm:w-14" />
+          </div>
+          <p className="text-balance text-sm font-light leading-relaxed tracking-[0.01em] text-[#F5F2EB]/85 sm:text-[15.5px]">
+            Built for instant adrenaline. Experience precision physics, hand-tracked controls,
+            and next-gen browser gaming—no downloads, no limits.
+          </p>
+        </div>
+
+        {/* Seamless bottom ambient fade into Chapter 1 game preview */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-b from-transparent to-[#0A0A0D]"
+        />
       </section>
 
       {/* ==================================================================
