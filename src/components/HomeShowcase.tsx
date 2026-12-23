@@ -166,7 +166,8 @@ export function HomeShowcase({
     rawCharSrc === '/src/assets/images/hero_gold_sentinel_1798001038345.jpg' ||
     rawCharSrc === '/assets/aistudio/FC22A72F-9C97-4C2B-A47B-87B4B99BF20C_04da38a0.png' ||
     rawCharSrc === '/assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png' ||
-    rawCharSrc === './assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png';
+    rawCharSrc === './assets/aistudio/4ECAEC8D-FB94-4F5A-ACD1-8498DC217F6D_650827a0.png' ||
+    rawCharSrc === './assets/aistudio/hero_character.webp';
   const activeCharSrc = isLegacySentinel ? HERO_CONFIG.heroCharacterImage : rawCharSrc;
 
   return (
